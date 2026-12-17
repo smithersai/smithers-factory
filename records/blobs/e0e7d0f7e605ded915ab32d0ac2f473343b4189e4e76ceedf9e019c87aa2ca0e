@@ -1,0 +1,20 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import {digest} from "../src/contracts.mjs"
+test("stable identity",()=>{
+ assert.equal(digest({a:1,b:[2,3]}),digest({b:[2,3],a:1}))
+ assert.notEqual(digest([1,2]),digest([2,1]))
+ const obj={};obj.self=obj
+ for(const x of [obj,NaN,Infinity,new Date(),{x:undefined},Array(2)])assert.throws(()=>digest(x))
+})
+
+import {ports,connect} from "../src/contracts.mjs"
+test("all declared API methods are required and receivers stay bound",()=>{
+ const stub=Object.fromEntries(Object.entries(ports).map(([id,names])=>[id,Object.fromEntries(names.map(method=>[method,()=>id]))]))
+ const connected=connect(stub)
+ assert.equal(Object.keys(connected).length,22)
+ for(const [id,names] of Object.entries(ports)){
+  for(const method of names)assert.equal(connected[id][method]({}),id)
+  assert.throws(()=>connect({...stub,[id]:{}}))
+ }
+})

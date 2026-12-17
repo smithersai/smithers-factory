@@ -1,0 +1,17 @@
+export function validate(tasks) {
+ const map=new Map(),active=new Set(),done=new Set(),result=[]
+ for(const task of tasks){
+ if(typeof task.id!=="string"||!task.id||map.has(task.id)||!task.version||typeof task.run!=="function"||!Array.isArray(task.deps)||new Set(task.deps).size!==task.deps.length)throw Error("Invalid task")
+ map.set(task.id,task)
+ }
+ function visit(id){
+ if(active.has(id))throw Error("Cycle")
+ if(done.has(id))return
+ const task=map.get(id)
+ if(!task)throw Error("Unknown dependency "+id)
+ active.add(id);task.deps.forEach(visit);active.delete(id)
+ done.add(id);result.push(task)
+ }
+ for(const id of map.keys())visit(id)
+ return result
+}

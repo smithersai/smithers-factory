@@ -1,0 +1,22 @@
+import {digest} from "./contracts.mjs"
+import {mkdirSync,readFileSync,writeFileSync,renameSync} from "node:fs"
+import {join} from "node:path"
+import {randomUUID} from "node:crypto"
+export function open(path){
+ mkdirSync(path,{recursive:true,mode:0o700})
+ const file=k=>join(path,digest(k)+".json")
+ return {
+ read(key){
+ let text
+ try{text=readFileSync(file(key),"utf8")}catch(err){if(err.code==="ENOENT")return undefined;throw err}
+ const row=JSON.parse(text)
+ if(row.key!==key||digest([key,row.value])!==row.seal)throw Error("Invalid evidence")
+ return row.value
+ },
+ write(key,value){
+ const tmp=file(key)+"."+randomUUID()
+ writeFileSync(tmp,JSON.stringify({key,value,seal:digest([key,value])}),{flag:"wx",mode:0o600})
+ renameSync(tmp,file(key))
+ }
+ }
+}

@@ -1,0 +1,9 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import {digest} from "../src/contracts.mjs"
+test("stable identity",()=>{
+ assert.equal(digest({a:1,b:[2,3]}),digest({b:[2,3],a:1}))
+ assert.notEqual(digest([1,2]),digest([2,1]))
+ const obj={};obj.self=obj
+ for(const x of [obj,NaN,Infinity,new Date(),{x:undefined},Array(2)])assert.throws(()=>digest(x))
+})

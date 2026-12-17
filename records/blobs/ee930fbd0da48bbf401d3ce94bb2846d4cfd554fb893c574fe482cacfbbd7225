@@ -1,0 +1,18 @@
+import {createHash} from "node:crypto"
+export function digest(value) {
+ const seen=new Set()
+ function encode(x){
+ if(x===null||typeof x==="string"||typeof x==="boolean"||Number.isFinite(x))return JSON.stringify(x)
+ if(typeof x!=="object"||seen.has(x))throw Error("Expected JSON")
+ seen.add(x)
+ let out
+ if(Array.isArray(x)){
+ out="["+Array.from(x,encode).join(",")+"]"
+ }else{
+ if(![Object.prototype,null].includes(Object.getPrototypeOf(x)))throw Error("Invalid object")
+ out="{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+encode(x[k])).join(",")+"}"
+ }
+ seen.delete(x);return out
+ }
+ return createHash("sha256").update(encode(value)).digest("hex")
+}

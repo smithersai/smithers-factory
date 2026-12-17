@@ -1,0 +1,40 @@
+> Read [.agents/skills/smithers-factory/SKILL.md](.agents/skills/smithers-factory/SKILL.md). Build Smithers with deterministic serial scheduling. Run both examples, show what changed and verify the difference.
+
+# Smithers Factory
+
+A local file-backed workflow runner with dependency scheduling, crash recovery and verified reuse.
+
+## Run it
+
+Use Node 24 and Bun 1.4.5.
+
+```sh
+bun install --frozen-lockfile --ignore-scripts
+bun run compile
+bun run test
+node factory.mjs start
+node factory.mjs start --product products/serial.json
+```
+
+Each command after the tests builds in a fresh workspace, runs Smithers CI and prints a working example. Run the demo to see a diamond graph execute and then reuse four results. Change a task version whenever its implementation or external inputs change. The independent gate exercises a reverse-ordered 25-node graph, cache invalidation, cycle rejection and recovery after failure.
+
+| Profile | Actions | What is available |
+| --- | ---: | --- |
+| [Default](products/default.json) | 13 | Recorded and runnable offline |
+| [serial](products/serial.json) | 13 | Changes three actions and shares ten |
+| [smithers architecture](products/repository.json) | 79 | 25 independent test requests ready, 25 implementations to author |
+
+The output is an educational single-writer runtime for local pure JSON tasks. The factory itself runs on actual Smithers. The generated example does not implement distributed scheduling, durable agents, contracts for external effects or the Smithers platform.
+
+## Build the wider architecture
+
+[Browse the source-linked modules](docs/architecture.md) and edit the [Markdown prompts](prompts). Inspect the work before dispatching any author.
+
+```sh
+node factory.mjs build --product products/repository.json --interfaces
+node factory.mjs plan --product products/repository.json --packets .vibe/requests
+```
+
+The first command replays the tested interface in isolation. The second exports ready requests without invoking a model. Follow [the author guide](docs/author.md) to supply answers and record them. An unfinished build fails CI. No repository-wide parity is claimed.
+
+[Smithers graph](Factory.vibe) · [Acceptance checks](checks/accept.mjs) · [Provenance](NOTICE.md)

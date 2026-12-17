@@ -1,0 +1,13 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import {open} from "../src/journal.mjs"
+import {mkdtempSync,readdirSync,writeFileSync} from "node:fs"
+import {resolve} from "node:path"
+test("reopen and reject changed bytes",()=>{
+ const root=mkdtempSync(resolve("case-"))
+ assert.equal(open(root).read("x"),undefined)
+ open(root).write("x",{count:1});assert.deepEqual(open(root).read("x"),{count:1})
+ assert.equal(open(root).read("y"),undefined)
+ writeFileSync(resolve(root,readdirSync(root)[0]),'{"count":2}')
+ assert.throws(()=>open(root).read("x"))
+})

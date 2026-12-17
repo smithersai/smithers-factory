@@ -1,0 +1,17 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import {execute} from "../src/index.mjs"
+import {mkdtempSync} from "node:fs"
+import {resolve} from "node:path"
+test("only changed inputs rerun",async()=>{
+ const root=mkdtempSync(resolve("dag-")),calls=[]
+ const task=(id,deps,fn)=>({id,deps,version:"1",run:inputs=>{calls.push(id);return fn(inputs)}})
+ const nodes=[task("a",[],()=>2),task("b",["a"],x=>x.a*3),task("c",["a"],x=>x.a+1),task("d",["b","c"],x=>x.c+x.b)]
+ assert.equal((await execute(nodes,root)).values.d,9)
+ assert.equal((await execute(nodes,root)).hits,4)
+ calls.length=0;nodes[1]={...task("b",["a"],x=>x.a+3),version:"2"}
+ assert.equal((await execute(nodes,root)).values.d,8)
+ assert.deepEqual(calls,["b","d"])
+ calls.length=0;await assert.rejects(execute([{...nodes[0],external:true}],root))
+ assert.deepEqual(calls,[])
+})

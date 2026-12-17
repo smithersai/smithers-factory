@@ -1,0 +1,34 @@
+import {digest} from "./contracts.mjs"
+import {validate} from "./graph.mjs"
+import {open} from "./journal.mjs"
+import settings from "../settings.json" with {type:"json"}
+export async function execute(tasks,path,options={}){
+ const ordered=validate(tasks)
+ if(ordered.some(t=>t.external))throw Error("External effects not supported")
+ const jobs=options.jobs??settings.jobs
+ if(!Number.isSafeInteger(jobs)||jobs<1||jobs>64)throw Error("Invalid concurrency")
+ const journal=open(path),values=Object.create(null),active=new Set(),waiting=new Set(ordered)
+ let hits=0,failure
+ async function run(t){
+ const inputs=Object.fromEntries(t.deps.map(id=>[id,structuredClone(values[id])]))
+ const key=digest({id:t.id,version:t.version,inputs})
+ let result=journal.read(key)
+ if(result===undefined){
+ result=structuredClone(await t.run(inputs))
+ journal.write(key,result)
+ }else hits++
+ values[t.id]=result
+ }
+ while(waiting.size||active.size){
+ for(const task of waiting){
+ if(active.size===jobs||failure)break
+ if(!task.deps.every(id=>Object.hasOwn(values,id)))continue
+ waiting.delete(task)
+ const promise=run(task).catch(e=>{failure??={error:e}}).finally(()=>active.delete(promise))
+ active.add(promise)
+ }
+ if(active.size)await Promise.race(active)
+ if(failure){await Promise.all(active);throw failure.error}
+ }
+ return {values,hits}
+}

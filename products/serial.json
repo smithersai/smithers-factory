@@ -1,0 +1,18 @@
+{
+  "id": "smithers",
+  "architecture": "incremental-graph",
+  "scope": "core",
+  "language": "javascript",
+  "files": {
+    "contracts": "src/contracts.mjs",
+    "graph": "src/graph.mjs",
+    "journal": "src/journal.mjs",
+    "integration": "src/index.mjs"
+  },
+  "settings": {
+    "jobs": 4
+  },
+  "choices": {
+    "integration": "serial"
+  }
+}

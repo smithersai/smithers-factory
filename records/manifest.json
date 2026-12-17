@@ -1,0 +1,1778 @@
+{
+  "format": "smithers-product-factory-seed/v1",
+  "factoryVersion": "smithers-product-factory/v1",
+  "entries": {
+    "key1_0595d6374d1ff8c507428492b18e21c21565cbd08ac6bae29d2b40d66935fffa": {
+      "stepKey": "key1_0595d6374d1ff8c507428492b18e21c21565cbd08ac6bae29d2b40d66935fffa",
+      "stepId": "contracts",
+      "action": "smithers/contracts",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 2,
+      "createdAtMs": 1797489940696,
+      "outputs": [
+        {
+          "path": "src/contracts.mjs",
+          "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_0595d6374d1ff8c507428492b18e21c21565cbd08ac6bae29d2b40d66935fffa",
+        "stepId": "contracts",
+        "action": "smithers/contracts",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "0e601c6dfcfb1fdc8cf179a984e0cde7338166ab36af805cee0b4b1b8482a8d8",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "45b51a0893fff44e29ba846802bbc9cc1e857c18b72676c7be08dbb354eebf2f",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+          },
+          {
+            "path": "tests/contracts.test.mjs",
+            "sha256": "d4df175e8a89082c7feb6bbc106cd21965949d355c5ccca74c9a796bdc3e033f"
+          }
+        ],
+        "evidenceDigest": "af384f91e17c30740a29789282452480085894b45671c09b7c3d1f3d8e0d3b13",
+        "receiptDigest": "a261a60eeb61a32165b67a3b1c34c53403825464997f377bd540c24eafd1c6ce",
+        "recipeDigest": "66ef5e0cda8dd4fa03d308a522b04d476bbfeddeac485ed67a7954e8800c03b2",
+        "outputsDigest": "60a08c1ff3a5f2050aece3ce24c1184860202fb6ef626c3b151cb018aad7962d"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/contracts",
+          "model": "codex-session",
+          "promptSha256": "0e601c6dfcfb1fdc8cf179a984e0cde7338166ab36af805cee0b4b1b8482a8d8",
+          "taskSha256": "45b51a0893fff44e29ba846802bbc9cc1e857c18b72676c7be08dbb354eebf2f",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+            },
+            {
+              "path": "tests/contracts.test.mjs",
+              "sha256": "d4df175e8a89082c7feb6bbc106cd21965949d355c5ccca74c9a796bdc3e033f"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "66ef5e0cda8dd4fa03d308a522b04d476bbfeddeac485ed67a7954e8800c03b2",
+          "outputsDigest": "60a08c1ff3a5f2050aece3ce24c1184860202fb6ef626c3b151cb018aad7962d",
+          "receiptDigest": "a261a60eeb61a32165b67a3b1c34c53403825464997f377bd540c24eafd1c6ce"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          }
+        ],
+        "effectiveOutputsDigest": "60a08c1ff3a5f2050aece3ce24c1184860202fb6ef626c3b151cb018aad7962d",
+        "status": "unverified",
+        "evidenceDigest": "af384f91e17c30740a29789282452480085894b45671c09b7c3d1f3d8e0d3b13"
+      },
+      "entryDigest": "032c7039706e3af7672b8c6f51e0b6907808a4bb131688eb3ed7ee3dfef1ed22"
+    },
+    "key1_0b8146060813f140c9b921d80d2926d327c4b93882f3d4f2d314e065adb3c7bd": {
+      "stepKey": "key1_0b8146060813f140c9b921d80d2926d327c4b93882f3d4f2d314e065adb3c7bd",
+      "stepId": "journal-test",
+      "action": "smithers/journal-test",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 8,
+      "createdAtMs": 1797489940862,
+      "outputs": [
+        {
+          "path": "tests/journal.test.mjs",
+          "sha256": "0cef8a856bce67ebdba6ed4ff0443ca31cc57e7fa03c790c47ea92e37c477884"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_0b8146060813f140c9b921d80d2926d327c4b93882f3d4f2d314e065adb3c7bd",
+        "stepId": "journal-test",
+        "action": "smithers/journal-test",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "6407a9ca680c9046b5a4303f10894a39af4304077f0a2610eec4a4c0efaf7114",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "7509025abbfe247caba4a9f0aeb1d13628ff72f7976ad91e6630b52c2eaf037a",
+        "inputs": [
+          {
+            "path": "docs/journal.md",
+            "sha256": "53e0fb8a6d02202bd381e49b865c0bd5ad3c5e0dc60c3a96e18685d32f219f26"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          }
+        ],
+        "evidenceDigest": "1a834cacfd63eac8b5ad57e6f1b6137e740dc708aaf805583f8dd0ccdf78bc58",
+        "receiptDigest": "e4e057553233d2e8221275e1bca5bfdb36893dee68ed17671344bd78e38156b3",
+        "recipeDigest": "8500aa2be4be2d9441eec8e9aa1339c15cf344cf73a94669fac70648f8843e1d",
+        "outputsDigest": "a95e72495d0c183427d3debeb41c96516224d2734200a18d6c6d4e855c422fa4"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/journal-test",
+          "model": "codex-session",
+          "promptSha256": "6407a9ca680c9046b5a4303f10894a39af4304077f0a2610eec4a4c0efaf7114",
+          "taskSha256": "7509025abbfe247caba4a9f0aeb1d13628ff72f7976ad91e6630b52c2eaf037a",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/journal.md",
+              "sha256": "53e0fb8a6d02202bd381e49b865c0bd5ad3c5e0dc60c3a96e18685d32f219f26"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "tests/journal.test.mjs",
+              "sha256": "0cef8a856bce67ebdba6ed4ff0443ca31cc57e7fa03c790c47ea92e37c477884"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "8500aa2be4be2d9441eec8e9aa1339c15cf344cf73a94669fac70648f8843e1d",
+          "outputsDigest": "a95e72495d0c183427d3debeb41c96516224d2734200a18d6c6d4e855c422fa4",
+          "receiptDigest": "e4e057553233d2e8221275e1bca5bfdb36893dee68ed17671344bd78e38156b3"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "tests/journal.test.mjs",
+            "sha256": "0cef8a856bce67ebdba6ed4ff0443ca31cc57e7fa03c790c47ea92e37c477884"
+          }
+        ],
+        "effectiveOutputsDigest": "a95e72495d0c183427d3debeb41c96516224d2734200a18d6c6d4e855c422fa4",
+        "status": "unverified",
+        "evidenceDigest": "1a834cacfd63eac8b5ad57e6f1b6137e740dc708aaf805583f8dd0ccdf78bc58"
+      },
+      "entryDigest": "46d97dc58fc2fd86f1af7f74dccc5009b8f5b6a832cbca0d47ebb74a6bc1fe8c"
+    },
+    "key1_0e1262e77489424cb2b2279209916e18461a395abec4e064d2d9c72188ed46db": {
+      "stepKey": "key1_0e1262e77489424cb2b2279209916e18461a395abec4e064d2d9c72188ed46db",
+      "stepId": "journal",
+      "action": "smithers/journal",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 10,
+      "createdAtMs": 1797489940965,
+      "outputs": [
+        {
+          "path": "src/journal.mjs",
+          "sha256": "c054d4cef308ffca5675bdde1bad9a17035ebf46a8fb478295678ec6828deebd"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_0e1262e77489424cb2b2279209916e18461a395abec4e064d2d9c72188ed46db",
+        "stepId": "journal",
+        "action": "smithers/journal",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "5c7680919de337a1bba993f630b04b91e5eac7c933091526de73cef2a33149fc",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "73f30016a895ebbb9d9c7c42cda58c5db2072768dc8679eff29bfa8bc0f2f3e2",
+        "inputs": [
+          {
+            "path": "docs/journal.md",
+            "sha256": "53e0fb8a6d02202bd381e49b865c0bd5ad3c5e0dc60c3a96e18685d32f219f26"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          },
+          {
+            "path": "tests/journal.test.mjs",
+            "sha256": "0cef8a856bce67ebdba6ed4ff0443ca31cc57e7fa03c790c47ea92e37c477884"
+          }
+        ],
+        "evidenceDigest": "8088c9a57b81eae05d1129b46c64182783834c2d494a24083e792fe6bf183415",
+        "receiptDigest": "c38e5dc9df671a58aadc36cbc1113236f680f4be1a7c2bd337f01a9a62c45c93",
+        "recipeDigest": "a7cf35ab88b1ece4da168fc53ac3d8de5107d2990669d7416c564ed4f8357477",
+        "outputsDigest": "b490554369a9e5c44ffd60b63c66c7b23d7fa960baba42b304ec3c859068098b"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/journal",
+          "model": "codex-session",
+          "promptSha256": "5c7680919de337a1bba993f630b04b91e5eac7c933091526de73cef2a33149fc",
+          "taskSha256": "73f30016a895ebbb9d9c7c42cda58c5db2072768dc8679eff29bfa8bc0f2f3e2",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/journal.md",
+              "sha256": "53e0fb8a6d02202bd381e49b865c0bd5ad3c5e0dc60c3a96e18685d32f219f26"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            },
+            {
+              "path": "tests/journal.test.mjs",
+              "sha256": "0cef8a856bce67ebdba6ed4ff0443ca31cc57e7fa03c790c47ea92e37c477884"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "src/journal.mjs",
+              "sha256": "c054d4cef308ffca5675bdde1bad9a17035ebf46a8fb478295678ec6828deebd"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "a7cf35ab88b1ece4da168fc53ac3d8de5107d2990669d7416c564ed4f8357477",
+          "outputsDigest": "b490554369a9e5c44ffd60b63c66c7b23d7fa960baba42b304ec3c859068098b",
+          "receiptDigest": "c38e5dc9df671a58aadc36cbc1113236f680f4be1a7c2bd337f01a9a62c45c93"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "src/journal.mjs",
+            "sha256": "c054d4cef308ffca5675bdde1bad9a17035ebf46a8fb478295678ec6828deebd"
+          }
+        ],
+        "effectiveOutputsDigest": "b490554369a9e5c44ffd60b63c66c7b23d7fa960baba42b304ec3c859068098b",
+        "status": "unverified",
+        "evidenceDigest": "8088c9a57b81eae05d1129b46c64182783834c2d494a24083e792fe6bf183415"
+      },
+      "entryDigest": "dd1cfef811a3f00f1c6ed3e8464b67f10f49250621d0905d7ed33a1f268804ef"
+    },
+    "key1_1202362872a8b6d4f29e42ab8841243d06f57ff8b6b7e5711ffd3bad473576c7": {
+      "stepKey": "key1_1202362872a8b6d4f29e42ab8841243d06f57ff8b6b7e5711ffd3bad473576c7",
+      "stepId": "contracts-test",
+      "action": "smithers/contracts-test",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/59a2d42ecc59631ba1d8321efe6d14f39c9464b0c16eae869b6d9bb7f32bb3fc",
+      "recordedEventSeq": 1,
+      "createdAtMs": 1797490287346,
+      "outputs": [
+        {
+          "path": "tests/contracts.test.mjs",
+          "sha256": "e0e7d0f7e605ded915ab32d0ac2f473343b4189e4e76ceedf9e019c87aa2ca0e"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_1202362872a8b6d4f29e42ab8841243d06f57ff8b6b7e5711ffd3bad473576c7",
+        "stepId": "contracts-test",
+        "action": "smithers/contracts-test",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "43787e03a53e05b19057e570e90e6e5cc1f254a8cf54d60b33f26a4ce2ee282c",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "af8a6ab28db4bb0776c6bd9b36c542b5e70170412ab2b5bb11a2d67f879f6a54",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "f317b34486cb8af0c4b53710171c697044321b0f56f709eac4d35b5f487acd99"
+          }
+        ],
+        "evidenceDigest": "c4b7295685be9d9f5134f5dcb09acb7b684f55706adafa4934578278450e14d8",
+        "receiptDigest": "3d749d8c0b1d4bcbafa3c397beee61b26eb25bfab987028088388a2b37230b92",
+        "recipeDigest": "7b3f20b8ae8cc77e863d5759855f671dbb5b4799a016b609287d0647b7d84c9a",
+        "outputsDigest": "74c1f05c4ca36c593b65347554d554d78e589688d5438bf2b5675edb1256ab55"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+          "action": "smithers/contracts-test",
+          "model": "codex-session",
+          "promptSha256": "43787e03a53e05b19057e570e90e6e5cc1f254a8cf54d60b33f26a4ce2ee282c",
+          "taskSha256": "af8a6ab28db4bb0776c6bd9b36c542b5e70170412ab2b5bb11a2d67f879f6a54",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "f317b34486cb8af0c4b53710171c697044321b0f56f709eac4d35b5f487acd99"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "tests/contracts.test.mjs",
+              "sha256": "e0e7d0f7e605ded915ab32d0ac2f473343b4189e4e76ceedf9e019c87aa2ca0e"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "7b3f20b8ae8cc77e863d5759855f671dbb5b4799a016b609287d0647b7d84c9a",
+          "outputsDigest": "74c1f05c4ca36c593b65347554d554d78e589688d5438bf2b5675edb1256ab55",
+          "receiptDigest": "3d749d8c0b1d4bcbafa3c397beee61b26eb25bfab987028088388a2b37230b92"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "tests/contracts.test.mjs",
+            "sha256": "e0e7d0f7e605ded915ab32d0ac2f473343b4189e4e76ceedf9e019c87aa2ca0e"
+          }
+        ],
+        "effectiveOutputsDigest": "74c1f05c4ca36c593b65347554d554d78e589688d5438bf2b5675edb1256ab55",
+        "status": "unverified",
+        "evidenceDigest": "c4b7295685be9d9f5134f5dcb09acb7b684f55706adafa4934578278450e14d8"
+      },
+      "entryDigest": "30a0d1c243c32f54288792154d646c16e26a67627381f1870005b26c21daf620"
+    },
+    "key1_1f99f3e20f99bb71ce2ad0eeacb6137ad13b5fd4c1fd94e75a1440ff750facd1": {
+      "stepKey": "key1_1f99f3e20f99bb71ce2ad0eeacb6137ad13b5fd4c1fd94e75a1440ff750facd1",
+      "stepId": "integration-test",
+      "action": "smithers/integration-test",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 9,
+      "createdAtMs": 1797489940872,
+      "outputs": [
+        {
+          "path": "tests/integration.test.mjs",
+          "sha256": "65ea96d0e2b7ae73e4463ae79aeed7a41ce3022389768654acbf43f9b537d1db"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_1f99f3e20f99bb71ce2ad0eeacb6137ad13b5fd4c1fd94e75a1440ff750facd1",
+        "stepId": "integration-test",
+        "action": "smithers/integration-test",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "6828d8038ad9f94b8cf7a4110a13c838dd2e318c3717b750e011bef72c024f70",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "1498dc98c30e4d986cd038b4bbca10d24cf2e4bdc893f29133f45d233e4c6acc",
+        "inputs": [
+          {
+            "path": "docs/integration.md",
+            "sha256": "e95adaadc8f20a6b702cdaadfd8f140aa9f70ed864453aa8a9d6ae1b0947bee9"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          }
+        ],
+        "evidenceDigest": "b6c07019e1ba1c3f33248acdc9f8b8e679f4b919cc15e858a9193c76048976cf",
+        "receiptDigest": "9d2b567fa97a151f4f83911e1c699bcb7bd6a1789ad5847c7695cd21d44cc037",
+        "recipeDigest": "be1d0792d04247ea03fc654230b3a7d6f46e09ac22f5f1ee25d81df55c804089",
+        "outputsDigest": "7e7823bfba1e552d10aff5ee48236c2162da86770e79e630502278619fb900d6"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/integration-test",
+          "model": "codex-session",
+          "promptSha256": "6828d8038ad9f94b8cf7a4110a13c838dd2e318c3717b750e011bef72c024f70",
+          "taskSha256": "1498dc98c30e4d986cd038b4bbca10d24cf2e4bdc893f29133f45d233e4c6acc",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/integration.md",
+              "sha256": "e95adaadc8f20a6b702cdaadfd8f140aa9f70ed864453aa8a9d6ae1b0947bee9"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "tests/integration.test.mjs",
+              "sha256": "65ea96d0e2b7ae73e4463ae79aeed7a41ce3022389768654acbf43f9b537d1db"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "be1d0792d04247ea03fc654230b3a7d6f46e09ac22f5f1ee25d81df55c804089",
+          "outputsDigest": "7e7823bfba1e552d10aff5ee48236c2162da86770e79e630502278619fb900d6",
+          "receiptDigest": "9d2b567fa97a151f4f83911e1c699bcb7bd6a1789ad5847c7695cd21d44cc037"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "tests/integration.test.mjs",
+            "sha256": "65ea96d0e2b7ae73e4463ae79aeed7a41ce3022389768654acbf43f9b537d1db"
+          }
+        ],
+        "effectiveOutputsDigest": "7e7823bfba1e552d10aff5ee48236c2162da86770e79e630502278619fb900d6",
+        "status": "unverified",
+        "evidenceDigest": "b6c07019e1ba1c3f33248acdc9f8b8e679f4b919cc15e858a9193c76048976cf"
+      },
+      "entryDigest": "2171c9ca546c5702dcaeb24f711dbef579f25397cb26abc9d6c50828644139b1"
+    },
+    "key1_240b65ee1702b9bc194451a0f58bdb4899128b5151150d0b3f10251010bda169": {
+      "stepKey": "key1_240b65ee1702b9bc194451a0f58bdb4899128b5151150d0b3f10251010bda169",
+      "stepId": "contracts-test",
+      "action": "smithers/contracts-test",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 1,
+      "createdAtMs": 1797489940643,
+      "outputs": [
+        {
+          "path": "tests/contracts.test.mjs",
+          "sha256": "d4df175e8a89082c7feb6bbc106cd21965949d355c5ccca74c9a796bdc3e033f"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_240b65ee1702b9bc194451a0f58bdb4899128b5151150d0b3f10251010bda169",
+        "stepId": "contracts-test",
+        "action": "smithers/contracts-test",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "e95861890546c9a25a456e29e32facc55bee70ee446ef163daadc3b768021026",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "af8a6ab28db4bb0776c6bd9b36c542b5e70170412ab2b5bb11a2d67f879f6a54",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+          }
+        ],
+        "evidenceDigest": "d815d414d8625b107011635e3651c679bd58906310aad8b972e7281436f26dd9",
+        "receiptDigest": "af8c92a787a6beeb53f540f2d62e3d3330f1e9a77d8fda72c9eabfda515edbb8",
+        "recipeDigest": "d1447697fa155ce1dad6f7d5af7763bb4c3f7edd21cf1b257e0a896e192ae9eb",
+        "outputsDigest": "42cbb0c0bad30521d5fd23bc1b95d49b9094398840f650a3c84ffd6347318aad"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/contracts-test",
+          "model": "codex-session",
+          "promptSha256": "e95861890546c9a25a456e29e32facc55bee70ee446ef163daadc3b768021026",
+          "taskSha256": "af8a6ab28db4bb0776c6bd9b36c542b5e70170412ab2b5bb11a2d67f879f6a54",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "tests/contracts.test.mjs",
+              "sha256": "d4df175e8a89082c7feb6bbc106cd21965949d355c5ccca74c9a796bdc3e033f"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "d1447697fa155ce1dad6f7d5af7763bb4c3f7edd21cf1b257e0a896e192ae9eb",
+          "outputsDigest": "42cbb0c0bad30521d5fd23bc1b95d49b9094398840f650a3c84ffd6347318aad",
+          "receiptDigest": "af8c92a787a6beeb53f540f2d62e3d3330f1e9a77d8fda72c9eabfda515edbb8"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "tests/contracts.test.mjs",
+            "sha256": "d4df175e8a89082c7feb6bbc106cd21965949d355c5ccca74c9a796bdc3e033f"
+          }
+        ],
+        "effectiveOutputsDigest": "42cbb0c0bad30521d5fd23bc1b95d49b9094398840f650a3c84ffd6347318aad",
+        "status": "unverified",
+        "evidenceDigest": "d815d414d8625b107011635e3651c679bd58906310aad8b972e7281436f26dd9"
+      },
+      "entryDigest": "cdea4ca453d6ac35cc08486896103d3374f803169e7b30841b839b94d3e97044"
+    },
+    "key1_5ebb34755b8a6cf10e50db1359a387131396600907282471864b59a2919bf3bc": {
+      "stepKey": "key1_5ebb34755b8a6cf10e50db1359a387131396600907282471864b59a2919bf3bc",
+      "stepId": "contracts-doc",
+      "action": "smithers/contracts-doc",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 0,
+      "createdAtMs": 1797489940581,
+      "outputs": [
+        {
+          "path": "docs/contracts.md",
+          "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_5ebb34755b8a6cf10e50db1359a387131396600907282471864b59a2919bf3bc",
+        "stepId": "contracts-doc",
+        "action": "smithers/contracts-doc",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "9389495a46fbb662a02b46c775039892b5f131f7623de65191b04708140c4787",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "c8f6b73bd8dc98adc576c24c982a8a4fb568304322cd8ac8f1bab38617235ec8",
+        "inputs": [],
+        "evidenceDigest": "a423e8724785083b2be473a4c76a23e457aa48fb0a0419427eb74370f2970394",
+        "receiptDigest": "adcde19aff87649c9b50bf736f9895728685e1f8972ae1a5a4140485aaa8f6f8",
+        "recipeDigest": "ead5e623c918da796a13355e041f3ef37923967eb4384be3d48ee2dd38e6caa2",
+        "outputsDigest": "fcde689d70f31e52f397c56d0e48beeabb6566df0bc4d6a44c9be5f68399b06a"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/contracts-doc",
+          "model": "markdown-v1",
+          "promptSha256": "9389495a46fbb662a02b46c775039892b5f131f7623de65191b04708140c4787",
+          "taskSha256": "c8f6b73bd8dc98adc576c24c982a8a4fb568304322cd8ac8f1bab38617235ec8",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [],
+          "outputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "ead5e623c918da796a13355e041f3ef37923967eb4384be3d48ee2dd38e6caa2",
+          "outputsDigest": "fcde689d70f31e52f397c56d0e48beeabb6566df0bc4d6a44c9be5f68399b06a",
+          "receiptDigest": "adcde19aff87649c9b50bf736f9895728685e1f8972ae1a5a4140485aaa8f6f8"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+          }
+        ],
+        "effectiveOutputsDigest": "fcde689d70f31e52f397c56d0e48beeabb6566df0bc4d6a44c9be5f68399b06a",
+        "status": "unverified",
+        "evidenceDigest": "a423e8724785083b2be473a4c76a23e457aa48fb0a0419427eb74370f2970394"
+      },
+      "entryDigest": "93752845f1ff716a8d822625e256c534f3a14742cce276225e4fe1f6159dee92"
+    },
+    "key1_60b455d856c507fc4b27abfc69f3f58192e98ea8c83de9459f9e7b9ef7b84487": {
+      "stepKey": "key1_60b455d856c507fc4b27abfc69f3f58192e98ea8c83de9459f9e7b9ef7b84487",
+      "stepId": "rules",
+      "action": "smithers/rules",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/59a2d42ecc59631ba1d8321efe6d14f39c9464b0c16eae869b6d9bb7f32bb3fc",
+      "recordedEventSeq": 3,
+      "createdAtMs": 1797490287631,
+      "outputs": [
+        {
+          "path": "settings.json",
+          "sha256": "92e8889fcd3cd46a1d7d7d596e2801c40c1f384199ea6d2ea8f87ab087b85e23"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_60b455d856c507fc4b27abfc69f3f58192e98ea8c83de9459f9e7b9ef7b84487",
+        "stepId": "rules",
+        "action": "smithers/rules",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "67642a75b59af84353275d4be6cb6a67fc8966e29e1b3ad502b8a53ce263cb66",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "95cc48b81d1c7271a348f923dd4638caa03700cb1949ddb7b71b1011a36c0754",
+        "inputs": [],
+        "evidenceDigest": "42b91d26beb4a5078de36cc1d7f20f549c04862d1293e9670cff8b54e9da87d0",
+        "receiptDigest": "a7ff177d049782b3d3a6db8d04aea14cbaf9845d0cfae275922c474267334df4",
+        "recipeDigest": "8857ed50d2dc4ce8709e0a16f727baf972a8cde2d664c4dfe4de7f5c78b08241",
+        "outputsDigest": "373af5e1e11ba576480513f4e5a81ce1955ff8eebc17b7fec94d3dcb079e5274"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+          "action": "smithers/rules",
+          "model": "markdown-v1",
+          "promptSha256": "67642a75b59af84353275d4be6cb6a67fc8966e29e1b3ad502b8a53ce263cb66",
+          "taskSha256": "95cc48b81d1c7271a348f923dd4638caa03700cb1949ddb7b71b1011a36c0754",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [],
+          "outputs": [
+            {
+              "path": "settings.json",
+              "sha256": "92e8889fcd3cd46a1d7d7d596e2801c40c1f384199ea6d2ea8f87ab087b85e23"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "8857ed50d2dc4ce8709e0a16f727baf972a8cde2d664c4dfe4de7f5c78b08241",
+          "outputsDigest": "373af5e1e11ba576480513f4e5a81ce1955ff8eebc17b7fec94d3dcb079e5274",
+          "receiptDigest": "a7ff177d049782b3d3a6db8d04aea14cbaf9845d0cfae275922c474267334df4"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "settings.json",
+            "sha256": "92e8889fcd3cd46a1d7d7d596e2801c40c1f384199ea6d2ea8f87ab087b85e23"
+          }
+        ],
+        "effectiveOutputsDigest": "373af5e1e11ba576480513f4e5a81ce1955ff8eebc17b7fec94d3dcb079e5274",
+        "status": "unverified",
+        "evidenceDigest": "42b91d26beb4a5078de36cc1d7f20f549c04862d1293e9670cff8b54e9da87d0"
+      },
+      "entryDigest": "480a2baa0ba40ad23ba4d2778117ca0e6974c462ea7bfb1cbbd1f087ba1f85db"
+    },
+    "key1_860270ed33b45f690d87d3e53c10b1e4e24ee587a20b2b584dec4fa71967b12e": {
+      "stepKey": "key1_860270ed33b45f690d87d3e53c10b1e4e24ee587a20b2b584dec4fa71967b12e",
+      "stepId": "contracts",
+      "action": "smithers/contracts",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/59a2d42ecc59631ba1d8321efe6d14f39c9464b0c16eae869b6d9bb7f32bb3fc",
+      "recordedEventSeq": 2,
+      "createdAtMs": 1797490287476,
+      "outputs": [
+        {
+          "path": "src/contracts.mjs",
+          "sha256": "43ad0930686174ab08e1102715859e63bb95378c22aa2edaa7cd03a2a6865944"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_860270ed33b45f690d87d3e53c10b1e4e24ee587a20b2b584dec4fa71967b12e",
+        "stepId": "contracts",
+        "action": "smithers/contracts",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "1ba769a09796e33cdd0628d57d6119ac333801e9fa82ac99eecdf7ccac722c99",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "45b51a0893fff44e29ba846802bbc9cc1e857c18b72676c7be08dbb354eebf2f",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "f317b34486cb8af0c4b53710171c697044321b0f56f709eac4d35b5f487acd99"
+          },
+          {
+            "path": "tests/contracts.test.mjs",
+            "sha256": "e0e7d0f7e605ded915ab32d0ac2f473343b4189e4e76ceedf9e019c87aa2ca0e"
+          }
+        ],
+        "evidenceDigest": "3939a69370a8295b905065aeda2f4844fef874e7652373a5d06dca0042e704ac",
+        "receiptDigest": "2f69808a2f7e0ba361a36c1f4e33665b37f75796ab8405eaeb400f87562ba7d1",
+        "recipeDigest": "6c8c18c320bdbf375e6d639aa824c675d27fee5153d1f32677bdbd553b246913",
+        "outputsDigest": "c5e5fcb5bfa49ef3eab5f67dffcb893673d7ef2bc06984dba7f85e2cba648cdf"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+          "action": "smithers/contracts",
+          "model": "codex-session",
+          "promptSha256": "1ba769a09796e33cdd0628d57d6119ac333801e9fa82ac99eecdf7ccac722c99",
+          "taskSha256": "45b51a0893fff44e29ba846802bbc9cc1e857c18b72676c7be08dbb354eebf2f",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "f317b34486cb8af0c4b53710171c697044321b0f56f709eac4d35b5f487acd99"
+            },
+            {
+              "path": "tests/contracts.test.mjs",
+              "sha256": "e0e7d0f7e605ded915ab32d0ac2f473343b4189e4e76ceedf9e019c87aa2ca0e"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "43ad0930686174ab08e1102715859e63bb95378c22aa2edaa7cd03a2a6865944"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "6c8c18c320bdbf375e6d639aa824c675d27fee5153d1f32677bdbd553b246913",
+          "outputsDigest": "c5e5fcb5bfa49ef3eab5f67dffcb893673d7ef2bc06984dba7f85e2cba648cdf",
+          "receiptDigest": "2f69808a2f7e0ba361a36c1f4e33665b37f75796ab8405eaeb400f87562ba7d1"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "43ad0930686174ab08e1102715859e63bb95378c22aa2edaa7cd03a2a6865944"
+          }
+        ],
+        "effectiveOutputsDigest": "c5e5fcb5bfa49ef3eab5f67dffcb893673d7ef2bc06984dba7f85e2cba648cdf",
+        "status": "unverified",
+        "evidenceDigest": "3939a69370a8295b905065aeda2f4844fef874e7652373a5d06dca0042e704ac"
+      },
+      "entryDigest": "cdf4032f663c2570e69cc7f33eb8bbe69470204f579acd3ac2afae7ad7e7665d"
+    },
+    "key1_9f0f1b72c61f0bad29565d32a5f976e7b6edf6fb6ef8fd8767144c51a79f22a6": {
+      "stepKey": "key1_9f0f1b72c61f0bad29565d32a5f976e7b6edf6fb6ef8fd8767144c51a79f22a6",
+      "stepId": "graph",
+      "action": "smithers/graph",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 11,
+      "createdAtMs": 1797489940965,
+      "outputs": [
+        {
+          "path": "src/graph.mjs",
+          "sha256": "d2b4b610bf16dd0662a8bbd5c4c82101e289968b92bd6a645af793b6a89a1466"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_9f0f1b72c61f0bad29565d32a5f976e7b6edf6fb6ef8fd8767144c51a79f22a6",
+        "stepId": "graph",
+        "action": "smithers/graph",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "59657ab351a5002db231c9ef004fdc4af77a78da2c41b3fcf1bf0f7e43c7770f",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "9f25c04bd311c61232770addcaade6ca1548e836c1afd054e46747c5680b10f5",
+        "inputs": [
+          {
+            "path": "docs/graph.md",
+            "sha256": "f24a104cccc3bae26e813babe00d60dfc5c0f2dde54b48c694aa9b86fd221d2f"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          },
+          {
+            "path": "tests/graph.test.mjs",
+            "sha256": "284cb780602cef72149528f6e6a6167fdf116a2a703c8aa163a5d9ca0d68b728"
+          }
+        ],
+        "evidenceDigest": "13d8724ea05ca654784d82e199244bedffe0482b76bbd5a5716d9545c00a1c48",
+        "receiptDigest": "ef6259aa76f8fef5557f27e7f05d9c3cfadec6aacf53fe71753afd91304a5d6b",
+        "recipeDigest": "2c047da51c142006c913d9b060fd6fb4ed3331bd5427126cbe6f20a534b41d03",
+        "outputsDigest": "1866af95e1c5d1ce452bdd8b26d475a4a238830be90978e0f3b81e8a42d83b82"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/graph",
+          "model": "codex-session",
+          "promptSha256": "59657ab351a5002db231c9ef004fdc4af77a78da2c41b3fcf1bf0f7e43c7770f",
+          "taskSha256": "9f25c04bd311c61232770addcaade6ca1548e836c1afd054e46747c5680b10f5",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/graph.md",
+              "sha256": "f24a104cccc3bae26e813babe00d60dfc5c0f2dde54b48c694aa9b86fd221d2f"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            },
+            {
+              "path": "tests/graph.test.mjs",
+              "sha256": "284cb780602cef72149528f6e6a6167fdf116a2a703c8aa163a5d9ca0d68b728"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "src/graph.mjs",
+              "sha256": "d2b4b610bf16dd0662a8bbd5c4c82101e289968b92bd6a645af793b6a89a1466"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "2c047da51c142006c913d9b060fd6fb4ed3331bd5427126cbe6f20a534b41d03",
+          "outputsDigest": "1866af95e1c5d1ce452bdd8b26d475a4a238830be90978e0f3b81e8a42d83b82",
+          "receiptDigest": "ef6259aa76f8fef5557f27e7f05d9c3cfadec6aacf53fe71753afd91304a5d6b"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "src/graph.mjs",
+            "sha256": "d2b4b610bf16dd0662a8bbd5c4c82101e289968b92bd6a645af793b6a89a1466"
+          }
+        ],
+        "effectiveOutputsDigest": "1866af95e1c5d1ce452bdd8b26d475a4a238830be90978e0f3b81e8a42d83b82",
+        "status": "unverified",
+        "evidenceDigest": "13d8724ea05ca654784d82e199244bedffe0482b76bbd5a5716d9545c00a1c48"
+      },
+      "entryDigest": "7fdd20b2279a8d7112b1eba35c311cee251b380b295871ac0dc0ff0fa938a3c6"
+    },
+    "key1_a9096865ffdc9c9656261a4d6557ce189ea92590ebe0ae886345dd794014f3a0": {
+      "stepKey": "key1_a9096865ffdc9c9656261a4d6557ce189ea92590ebe0ae886345dd794014f3a0",
+      "stepId": "integration",
+      "action": "smithers/integration",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 12,
+      "createdAtMs": 1797489940973,
+      "outputs": [
+        {
+          "path": "src/index.mjs",
+          "sha256": "995c168f7cd40e958e9e2c92ff15abc9ac84e714992ef07daa3d0499f77e9703"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_a9096865ffdc9c9656261a4d6557ce189ea92590ebe0ae886345dd794014f3a0",
+        "stepId": "integration",
+        "action": "smithers/integration",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "e60e722322c9d459252f72452c60c74cdde6729a0720c5f97a89b8cc8d926255",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "91004b09bcbc4c60cd702402632ee7cf71f26bd6d427ee9a8c7322e63220f757",
+        "inputs": [
+          {
+            "path": "docs/integration.md",
+            "sha256": "e95adaadc8f20a6b702cdaadfd8f140aa9f70ed864453aa8a9d6ae1b0947bee9"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          },
+          {
+            "path": "tests/integration.test.mjs",
+            "sha256": "65ea96d0e2b7ae73e4463ae79aeed7a41ce3022389768654acbf43f9b537d1db"
+          }
+        ],
+        "evidenceDigest": "0177e50a18fe3463fa43c7bfb3a0dab1ff6562d983519b19ef6edcf397c471df",
+        "receiptDigest": "6ba1dda8e09ab266817c7654a57275f3da390a17ab2aa968480c8695da12a6ac",
+        "recipeDigest": "a80b98191db2314596cc83a294382d72c7283eb8d8c27539837221766242cf4e",
+        "outputsDigest": "5061366d505be2c231ee795017e7912c6ad5d687d73aea00bc6104a6bc3448c2"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/integration",
+          "model": "codex-session",
+          "promptSha256": "e60e722322c9d459252f72452c60c74cdde6729a0720c5f97a89b8cc8d926255",
+          "taskSha256": "91004b09bcbc4c60cd702402632ee7cf71f26bd6d427ee9a8c7322e63220f757",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/integration.md",
+              "sha256": "e95adaadc8f20a6b702cdaadfd8f140aa9f70ed864453aa8a9d6ae1b0947bee9"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            },
+            {
+              "path": "tests/integration.test.mjs",
+              "sha256": "65ea96d0e2b7ae73e4463ae79aeed7a41ce3022389768654acbf43f9b537d1db"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "src/index.mjs",
+              "sha256": "995c168f7cd40e958e9e2c92ff15abc9ac84e714992ef07daa3d0499f77e9703"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "a80b98191db2314596cc83a294382d72c7283eb8d8c27539837221766242cf4e",
+          "outputsDigest": "5061366d505be2c231ee795017e7912c6ad5d687d73aea00bc6104a6bc3448c2",
+          "receiptDigest": "6ba1dda8e09ab266817c7654a57275f3da390a17ab2aa968480c8695da12a6ac"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "src/index.mjs",
+            "sha256": "995c168f7cd40e958e9e2c92ff15abc9ac84e714992ef07daa3d0499f77e9703"
+          }
+        ],
+        "effectiveOutputsDigest": "5061366d505be2c231ee795017e7912c6ad5d687d73aea00bc6104a6bc3448c2",
+        "status": "unverified",
+        "evidenceDigest": "0177e50a18fe3463fa43c7bfb3a0dab1ff6562d983519b19ef6edcf397c471df"
+      },
+      "entryDigest": "20d5bb93366d7af3ad77bd0ad175a89c0b315b7c51ccae282714e5386858a4db"
+    },
+    "key1_aa6829db2804640b3db99e5d2e7d43212492a38ebc6a897d1e513f058dd45b74": {
+      "stepKey": "key1_aa6829db2804640b3db99e5d2e7d43212492a38ebc6a897d1e513f058dd45b74",
+      "stepId": "graph-doc",
+      "action": "smithers/graph-doc",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 5,
+      "createdAtMs": 1797489940758,
+      "outputs": [
+        {
+          "path": "docs/graph.md",
+          "sha256": "f24a104cccc3bae26e813babe00d60dfc5c0f2dde54b48c694aa9b86fd221d2f"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_aa6829db2804640b3db99e5d2e7d43212492a38ebc6a897d1e513f058dd45b74",
+        "stepId": "graph-doc",
+        "action": "smithers/graph-doc",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "89a42cf2f3ff28008af9104cc0f07798e0760f2bc30940f5891204b2058e455a",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "6528f937023c7d9ef04eeb309a549968e7ddd40363fcb35d7766d65e38bd47fe",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+          }
+        ],
+        "evidenceDigest": "dcb6918468895570d1c44c4552de06753272b6f8187df461e36c3fbe33b716dc",
+        "receiptDigest": "2da9d9e95452517fd3dd1219170935bb9258ccad751ff9ff6b19dd5f7c18bd52",
+        "recipeDigest": "ab748239769faa05f0d0ac5e4b6c6fa29615daeaeab943706823b94f586527df",
+        "outputsDigest": "42a9f8a24a5c8a664c6fb45f7d3695c073d44ff0e422a2de85bb8e9caa642aa9"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/graph-doc",
+          "model": "markdown-v1",
+          "promptSha256": "89a42cf2f3ff28008af9104cc0f07798e0760f2bc30940f5891204b2058e455a",
+          "taskSha256": "6528f937023c7d9ef04eeb309a549968e7ddd40363fcb35d7766d65e38bd47fe",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "docs/graph.md",
+              "sha256": "f24a104cccc3bae26e813babe00d60dfc5c0f2dde54b48c694aa9b86fd221d2f"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "ab748239769faa05f0d0ac5e4b6c6fa29615daeaeab943706823b94f586527df",
+          "outputsDigest": "42a9f8a24a5c8a664c6fb45f7d3695c073d44ff0e422a2de85bb8e9caa642aa9",
+          "receiptDigest": "2da9d9e95452517fd3dd1219170935bb9258ccad751ff9ff6b19dd5f7c18bd52"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "docs/graph.md",
+            "sha256": "f24a104cccc3bae26e813babe00d60dfc5c0f2dde54b48c694aa9b86fd221d2f"
+          }
+        ],
+        "effectiveOutputsDigest": "42a9f8a24a5c8a664c6fb45f7d3695c073d44ff0e422a2de85bb8e9caa642aa9",
+        "status": "unverified",
+        "evidenceDigest": "dcb6918468895570d1c44c4552de06753272b6f8187df461e36c3fbe33b716dc"
+      },
+      "entryDigest": "4152c9f40d422efa18d3d8288247d85515728060a81eeb87e5b2250262391ef5"
+    },
+    "key1_b3d1b84a91f58950db60b5ee2544cf65deabbd2c747278f93a761b8d861ea5b2": {
+      "stepKey": "key1_b3d1b84a91f58950db60b5ee2544cf65deabbd2c747278f93a761b8d861ea5b2",
+      "stepId": "contracts-doc",
+      "action": "smithers/contracts-doc",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/59a2d42ecc59631ba1d8321efe6d14f39c9464b0c16eae869b6d9bb7f32bb3fc",
+      "recordedEventSeq": 0,
+      "createdAtMs": 1797490287238,
+      "outputs": [
+        {
+          "path": "docs/contracts.md",
+          "sha256": "f317b34486cb8af0c4b53710171c697044321b0f56f709eac4d35b5f487acd99"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_b3d1b84a91f58950db60b5ee2544cf65deabbd2c747278f93a761b8d861ea5b2",
+        "stepId": "contracts-doc",
+        "action": "smithers/contracts-doc",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "8e9fc5de024eb65b845f4ae02ee3accd738c5b543a7d4b397cea97fa2cfc61bd",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "c8f6b73bd8dc98adc576c24c982a8a4fb568304322cd8ac8f1bab38617235ec8",
+        "inputs": [],
+        "evidenceDigest": "65b27ca52b79ad2aa4681410e1aa896757ebe9cd2e6c80c4c8f5f8a481231f1c",
+        "receiptDigest": "8e91cc0f3c506636d0ccf022ec67828e153a26991b330ca470dbdf672d59f8bd",
+        "recipeDigest": "d79affcf1f78a82003db37884be503c7ea236c04e6f12113ee93079ef148c548",
+        "outputsDigest": "469d9089618272a0be59cc02193a79363385943356b2985f7dae6acbd45c0c01"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+          "action": "smithers/contracts-doc",
+          "model": "markdown-v1",
+          "promptSha256": "8e9fc5de024eb65b845f4ae02ee3accd738c5b543a7d4b397cea97fa2cfc61bd",
+          "taskSha256": "c8f6b73bd8dc98adc576c24c982a8a4fb568304322cd8ac8f1bab38617235ec8",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [],
+          "outputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "f317b34486cb8af0c4b53710171c697044321b0f56f709eac4d35b5f487acd99"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-97c7aef7-cc6f-4575-b026-c0f9ddaecaf2",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "d79affcf1f78a82003db37884be503c7ea236c04e6f12113ee93079ef148c548",
+          "outputsDigest": "469d9089618272a0be59cc02193a79363385943356b2985f7dae6acbd45c0c01",
+          "receiptDigest": "8e91cc0f3c506636d0ccf022ec67828e153a26991b330ca470dbdf672d59f8bd"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "f317b34486cb8af0c4b53710171c697044321b0f56f709eac4d35b5f487acd99"
+          }
+        ],
+        "effectiveOutputsDigest": "469d9089618272a0be59cc02193a79363385943356b2985f7dae6acbd45c0c01",
+        "status": "unverified",
+        "evidenceDigest": "65b27ca52b79ad2aa4681410e1aa896757ebe9cd2e6c80c4c8f5f8a481231f1c"
+      },
+      "entryDigest": "42f125dd51ed1e6549852ada2e75add67b17ad004e319e04c4de7d7fbbc4877d"
+    },
+    "key1_b7784e62c177b2d83851b0e4790928c28e161e2b4fed15cf07c3ffa6e5d34ca2": {
+      "stepKey": "key1_b7784e62c177b2d83851b0e4790928c28e161e2b4fed15cf07c3ffa6e5d34ca2",
+      "stepId": "integration-test",
+      "action": "smithers/integration-test",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/03ec0e9e1695b48b3e55b7ef02bd595948431cd384e957cf1f05de54f6d2a8a6",
+      "recordedEventSeq": 11,
+      "createdAtMs": 1797489941765,
+      "outputs": [
+        {
+          "path": "tests/integration.test.mjs",
+          "sha256": "d5bfb0f6c01b8956b8cd2353e2da333feb1c120fb003abf9159ffcb01fef39a2"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_b7784e62c177b2d83851b0e4790928c28e161e2b4fed15cf07c3ffa6e5d34ca2",
+        "stepId": "integration-test",
+        "action": "smithers/integration-test",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "9a66e09fc672af52994e02c0f87cc0cc498f001b1f94d258cc1a8c3e7fb58f75",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "1498dc98c30e4d986cd038b4bbca10d24cf2e4bdc893f29133f45d233e4c6acc",
+        "inputs": [
+          {
+            "path": "docs/integration.md",
+            "sha256": "4beebe5c6b13c85720b8f2d5df2a854286857f9215206ececb5522f9c8f1b7e2"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          }
+        ],
+        "evidenceDigest": "dd41df6585b8179db2585f2473076ac949fcfadf8df03eb236df1982da64595d",
+        "receiptDigest": "e1a401242e140342d3df608961681773c1cefc5904c240c65ed04e7e51429de5",
+        "recipeDigest": "fce26d565ad36db71d8f7154a0d2e9001d5357bbb37f78413fdd7d52ee8960f2",
+        "outputsDigest": "f5e3981803851be4246fa41cad6ec27295b419e4d80f1864530a7426748c7449"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+          "action": "smithers/integration-test",
+          "model": "codex-session",
+          "promptSha256": "9a66e09fc672af52994e02c0f87cc0cc498f001b1f94d258cc1a8c3e7fb58f75",
+          "taskSha256": "1498dc98c30e4d986cd038b4bbca10d24cf2e4bdc893f29133f45d233e4c6acc",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/integration.md",
+              "sha256": "4beebe5c6b13c85720b8f2d5df2a854286857f9215206ececb5522f9c8f1b7e2"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "tests/integration.test.mjs",
+              "sha256": "d5bfb0f6c01b8956b8cd2353e2da333feb1c120fb003abf9159ffcb01fef39a2"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "fce26d565ad36db71d8f7154a0d2e9001d5357bbb37f78413fdd7d52ee8960f2",
+          "outputsDigest": "f5e3981803851be4246fa41cad6ec27295b419e4d80f1864530a7426748c7449",
+          "receiptDigest": "e1a401242e140342d3df608961681773c1cefc5904c240c65ed04e7e51429de5"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "tests/integration.test.mjs",
+            "sha256": "d5bfb0f6c01b8956b8cd2353e2da333feb1c120fb003abf9159ffcb01fef39a2"
+          }
+        ],
+        "effectiveOutputsDigest": "f5e3981803851be4246fa41cad6ec27295b419e4d80f1864530a7426748c7449",
+        "status": "unverified",
+        "evidenceDigest": "dd41df6585b8179db2585f2473076ac949fcfadf8df03eb236df1982da64595d"
+      },
+      "entryDigest": "a54bfc884a4a677c7fce376ad5e90f520f86191fd4c721d338eed253732eefda"
+    },
+    "key1_b7beb261fa249fc51442affa5843735d7e322b903af0aa288cf03c24043cd57f": {
+      "stepKey": "key1_b7beb261fa249fc51442affa5843735d7e322b903af0aa288cf03c24043cd57f",
+      "stepId": "journal-doc",
+      "action": "smithers/journal-doc",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 3,
+      "createdAtMs": 1797489940758,
+      "outputs": [
+        {
+          "path": "docs/journal.md",
+          "sha256": "53e0fb8a6d02202bd381e49b865c0bd5ad3c5e0dc60c3a96e18685d32f219f26"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_b7beb261fa249fc51442affa5843735d7e322b903af0aa288cf03c24043cd57f",
+        "stepId": "journal-doc",
+        "action": "smithers/journal-doc",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "437d60ecdd1f9005ef895a56ed630fba776c4807ac0833cbbdd0a9c588c7dc78",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "1a6198a3a7349bcb867c0f0fa1db1ca0724f336b03945dc64ad5d7a86dd1c64f",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+          }
+        ],
+        "evidenceDigest": "c814bdcddf1a7ef8d4001e2c94e954178492486376a65f932a3965ca7aa53b49",
+        "receiptDigest": "c9d8a8dd2ad6063d0ecf5ae5d7959fbc9be441c808e0bfb9ebdf06cc0839973b",
+        "recipeDigest": "89338e80f320768c5e8d01bd4611eca1877abd814101c16abd723f336e9ef80d",
+        "outputsDigest": "1a6fef637acf66770228239dcebc0e28d84190664564a20922d1b94e543869f8"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/journal-doc",
+          "model": "markdown-v1",
+          "promptSha256": "437d60ecdd1f9005ef895a56ed630fba776c4807ac0833cbbdd0a9c588c7dc78",
+          "taskSha256": "1a6198a3a7349bcb867c0f0fa1db1ca0724f336b03945dc64ad5d7a86dd1c64f",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "docs/journal.md",
+              "sha256": "53e0fb8a6d02202bd381e49b865c0bd5ad3c5e0dc60c3a96e18685d32f219f26"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "89338e80f320768c5e8d01bd4611eca1877abd814101c16abd723f336e9ef80d",
+          "outputsDigest": "1a6fef637acf66770228239dcebc0e28d84190664564a20922d1b94e543869f8",
+          "receiptDigest": "c9d8a8dd2ad6063d0ecf5ae5d7959fbc9be441c808e0bfb9ebdf06cc0839973b"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "docs/journal.md",
+            "sha256": "53e0fb8a6d02202bd381e49b865c0bd5ad3c5e0dc60c3a96e18685d32f219f26"
+          }
+        ],
+        "effectiveOutputsDigest": "1a6fef637acf66770228239dcebc0e28d84190664564a20922d1b94e543869f8",
+        "status": "unverified",
+        "evidenceDigest": "c814bdcddf1a7ef8d4001e2c94e954178492486376a65f932a3965ca7aa53b49"
+      },
+      "entryDigest": "d7fd13a1f183313b7446e4cb3f87c3869469b6f33b143072c9b6254e4127d0f6"
+    },
+    "key1_c6449dd4fba4b10b1c45774cbe616b5314e5a1b51dbf0053fc5c6084b85a8d78": {
+      "stepKey": "key1_c6449dd4fba4b10b1c45774cbe616b5314e5a1b51dbf0053fc5c6084b85a8d78",
+      "stepId": "integration-doc",
+      "action": "smithers/integration-doc",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/03ec0e9e1695b48b3e55b7ef02bd595948431cd384e957cf1f05de54f6d2a8a6",
+      "recordedEventSeq": 10,
+      "createdAtMs": 1797489941676,
+      "outputs": [
+        {
+          "path": "docs/integration.md",
+          "sha256": "4beebe5c6b13c85720b8f2d5df2a854286857f9215206ececb5522f9c8f1b7e2"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_c6449dd4fba4b10b1c45774cbe616b5314e5a1b51dbf0053fc5c6084b85a8d78",
+        "stepId": "integration-doc",
+        "action": "smithers/integration-doc",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "3ae927cdf761d988329af85d7477380e075e9856515217355b5485c0f25ffb6c",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "edf36b107328295a8016de0930d104c174c358619bb410035ca694ae1eddde9b",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+          }
+        ],
+        "evidenceDigest": "647ed038b2df70b42d2af4bb048feda1f2295cccea548a3a59d45035585ead4b",
+        "receiptDigest": "ebab60544df9265dfbd27e7f5409a13d4cd5987e64b8db7b348de5cfa3912917",
+        "recipeDigest": "514e6d0692221cc1ff973274bbec70a1454188dc87d26b5fc3b1652cc5a11302",
+        "outputsDigest": "0ba6b6e516be30d9e38de373d4f21733edf83b0f316ad4490ca8ab5b3d3352b0"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+          "action": "smithers/integration-doc",
+          "model": "markdown-v1",
+          "promptSha256": "3ae927cdf761d988329af85d7477380e075e9856515217355b5485c0f25ffb6c",
+          "taskSha256": "edf36b107328295a8016de0930d104c174c358619bb410035ca694ae1eddde9b",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "docs/integration.md",
+              "sha256": "4beebe5c6b13c85720b8f2d5df2a854286857f9215206ececb5522f9c8f1b7e2"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "514e6d0692221cc1ff973274bbec70a1454188dc87d26b5fc3b1652cc5a11302",
+          "outputsDigest": "0ba6b6e516be30d9e38de373d4f21733edf83b0f316ad4490ca8ab5b3d3352b0",
+          "receiptDigest": "ebab60544df9265dfbd27e7f5409a13d4cd5987e64b8db7b348de5cfa3912917"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "docs/integration.md",
+            "sha256": "4beebe5c6b13c85720b8f2d5df2a854286857f9215206ececb5522f9c8f1b7e2"
+          }
+        ],
+        "effectiveOutputsDigest": "0ba6b6e516be30d9e38de373d4f21733edf83b0f316ad4490ca8ab5b3d3352b0",
+        "status": "unverified",
+        "evidenceDigest": "647ed038b2df70b42d2af4bb048feda1f2295cccea548a3a59d45035585ead4b"
+      },
+      "entryDigest": "621da079ea401f3cd9655ceb200106eaff243156596a304991dde53d5defa4e3"
+    },
+    "key1_d0efd3913566705cf7eaf64a17302e87ddb6667573062e39262010d42d39cea9": {
+      "stepKey": "key1_d0efd3913566705cf7eaf64a17302e87ddb6667573062e39262010d42d39cea9",
+      "stepId": "integration",
+      "action": "smithers/integration",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/03ec0e9e1695b48b3e55b7ef02bd595948431cd384e957cf1f05de54f6d2a8a6",
+      "recordedEventSeq": 12,
+      "createdAtMs": 1797489941824,
+      "outputs": [
+        {
+          "path": "src/index.mjs",
+          "sha256": "b41f910741d086775928303a99220ade08b451a315bdbc04c281b1851cc3f212"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_d0efd3913566705cf7eaf64a17302e87ddb6667573062e39262010d42d39cea9",
+        "stepId": "integration",
+        "action": "smithers/integration",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "793f25b9288c7c0427289b642f2e615ddebbdced4e213b8f3e9df893e1d0371f",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "91004b09bcbc4c60cd702402632ee7cf71f26bd6d427ee9a8c7322e63220f757",
+        "inputs": [
+          {
+            "path": "docs/integration.md",
+            "sha256": "4beebe5c6b13c85720b8f2d5df2a854286857f9215206ececb5522f9c8f1b7e2"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          },
+          {
+            "path": "tests/integration.test.mjs",
+            "sha256": "d5bfb0f6c01b8956b8cd2353e2da333feb1c120fb003abf9159ffcb01fef39a2"
+          }
+        ],
+        "evidenceDigest": "56fe44b39ae4ba6fdb262f480dbc7063c24dc75c088019484e147453235ccd0a",
+        "receiptDigest": "d8f9d755100bf826e38790192b8eb4387815ce4dc4943632407b78a2a1fdc2cf",
+        "recipeDigest": "86d46957dffcfad1048fd1d6fecf3fd15231252a4c3605a604b8ab27c91e7766",
+        "outputsDigest": "9817ebab36a12d628a51ed1df98034b1f00ad5abeb4c2af1b3eae88204dd74dc"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+          "action": "smithers/integration",
+          "model": "codex-session",
+          "promptSha256": "793f25b9288c7c0427289b642f2e615ddebbdced4e213b8f3e9df893e1d0371f",
+          "taskSha256": "91004b09bcbc4c60cd702402632ee7cf71f26bd6d427ee9a8c7322e63220f757",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/integration.md",
+              "sha256": "4beebe5c6b13c85720b8f2d5df2a854286857f9215206ececb5522f9c8f1b7e2"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            },
+            {
+              "path": "tests/integration.test.mjs",
+              "sha256": "d5bfb0f6c01b8956b8cd2353e2da333feb1c120fb003abf9159ffcb01fef39a2"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "src/index.mjs",
+              "sha256": "b41f910741d086775928303a99220ade08b451a315bdbc04c281b1851cc3f212"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-20d6c08a-bf2f-4c75-bdb0-4a10f6109ccc",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "86d46957dffcfad1048fd1d6fecf3fd15231252a4c3605a604b8ab27c91e7766",
+          "outputsDigest": "9817ebab36a12d628a51ed1df98034b1f00ad5abeb4c2af1b3eae88204dd74dc",
+          "receiptDigest": "d8f9d755100bf826e38790192b8eb4387815ce4dc4943632407b78a2a1fdc2cf"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "src/index.mjs",
+            "sha256": "b41f910741d086775928303a99220ade08b451a315bdbc04c281b1851cc3f212"
+          }
+        ],
+        "effectiveOutputsDigest": "9817ebab36a12d628a51ed1df98034b1f00ad5abeb4c2af1b3eae88204dd74dc",
+        "status": "unverified",
+        "evidenceDigest": "56fe44b39ae4ba6fdb262f480dbc7063c24dc75c088019484e147453235ccd0a"
+      },
+      "entryDigest": "dbd4d8479909bfd081d8be04e6141f13e396f870ba30b2c243a1c7eb44a21c4f"
+    },
+    "key1_dbf6b2d9f514f023c680209a5d6564b983cd1ca3992a0a2eb346f46a2dca561b": {
+      "stepKey": "key1_dbf6b2d9f514f023c680209a5d6564b983cd1ca3992a0a2eb346f46a2dca561b",
+      "stepId": "graph-test",
+      "action": "smithers/graph-test",
+      "language": "javascript",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 7,
+      "createdAtMs": 1797489940872,
+      "outputs": [
+        {
+          "path": "tests/graph.test.mjs",
+          "sha256": "284cb780602cef72149528f6e6a6167fdf116a2a703c8aa163a5d9ca0d68b728"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_dbf6b2d9f514f023c680209a5d6564b983cd1ca3992a0a2eb346f46a2dca561b",
+        "stepId": "graph-test",
+        "action": "smithers/graph-test",
+        "language": "javascript",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "9fb053935aff3b8bdaa1dec7b950bb64bb975ce8a2adeb22bc824dfbf1018d28",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "80f09b79301672f72f9f9a4a9883d39dcf06ba678bc4386f7c28a6ae89b567c7",
+        "inputs": [
+          {
+            "path": "docs/graph.md",
+            "sha256": "f24a104cccc3bae26e813babe00d60dfc5c0f2dde54b48c694aa9b86fd221d2f"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+          }
+        ],
+        "evidenceDigest": "f26b6ec8a6aadde7f33ffe1fa298497b41fd778f14720dbb0209c4c8a1cd517e",
+        "receiptDigest": "f550f6b721635b4d9110b562b5859e180c451f78566273cc939a0311c524f7ed",
+        "recipeDigest": "f6f839723a0ffc0738a07276c02f618b98435631a83e1527021ba94f4d57e4f1",
+        "outputsDigest": "79cc4ce19a4e082474935f40b04b5e20644e5d4841e6a50921fcf62cc114c31b"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/graph-test",
+          "model": "codex-session",
+          "promptSha256": "9fb053935aff3b8bdaa1dec7b950bb64bb975ce8a2adeb22bc824dfbf1018d28",
+          "taskSha256": "80f09b79301672f72f9f9a4a9883d39dcf06ba678bc4386f7c28a6ae89b567c7",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/graph.md",
+              "sha256": "f24a104cccc3bae26e813babe00d60dfc5c0f2dde54b48c694aa9b86fd221d2f"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "ee930fbd0da48bbf401d3ce94bb2846d4cfd554fb893c574fe482cacfbbd7225"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "tests/graph.test.mjs",
+              "sha256": "284cb780602cef72149528f6e6a6167fdf116a2a703c8aa163a5d9ca0d68b728"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "f6f839723a0ffc0738a07276c02f618b98435631a83e1527021ba94f4d57e4f1",
+          "outputsDigest": "79cc4ce19a4e082474935f40b04b5e20644e5d4841e6a50921fcf62cc114c31b",
+          "receiptDigest": "f550f6b721635b4d9110b562b5859e180c451f78566273cc939a0311c524f7ed"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "tests/graph.test.mjs",
+            "sha256": "284cb780602cef72149528f6e6a6167fdf116a2a703c8aa163a5d9ca0d68b728"
+          }
+        ],
+        "effectiveOutputsDigest": "79cc4ce19a4e082474935f40b04b5e20644e5d4841e6a50921fcf62cc114c31b",
+        "status": "unverified",
+        "evidenceDigest": "f26b6ec8a6aadde7f33ffe1fa298497b41fd778f14720dbb0209c4c8a1cd517e"
+      },
+      "entryDigest": "a681bd3e8bde82906705fd1d0cdf37a49343d6656ba62eb5a7bd53e8d3a3f3ac"
+    },
+    "key1_dd9f799566cd16bfd2a9d4725ec7b39aa7b49c8297d90e40c9b72ee1f86f0cbd": {
+      "stepKey": "key1_dd9f799566cd16bfd2a9d4725ec7b39aa7b49c8297d90e40c9b72ee1f86f0cbd",
+      "stepId": "integration-doc",
+      "action": "smithers/integration-doc",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 4,
+      "createdAtMs": 1797489940759,
+      "outputs": [
+        {
+          "path": "docs/integration.md",
+          "sha256": "e95adaadc8f20a6b702cdaadfd8f140aa9f70ed864453aa8a9d6ae1b0947bee9"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_dd9f799566cd16bfd2a9d4725ec7b39aa7b49c8297d90e40c9b72ee1f86f0cbd",
+        "stepId": "integration-doc",
+        "action": "smithers/integration-doc",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "04176df77bb77929b54c3f739650327f3dc45807376b1617699c362362ad1369",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "edf36b107328295a8016de0930d104c174c358619bb410035ca694ae1eddde9b",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+          }
+        ],
+        "evidenceDigest": "8179e071634c2b9004282a0944965d52c694ae508d9dd7a294079f5f522e11a2",
+        "receiptDigest": "2269c97ff12f192b066fb1f5c2540cd0caa8aaedfbc7069b51a0aa1f4b00fa26",
+        "recipeDigest": "cec4761fd1f22eb512ad8b3ef8f33b25b3570592429e2efab29662334134dab2",
+        "outputsDigest": "b94bc093e2f302fa508464bba85792b7e79236a383f7b547f0f6d5c24e4ce019"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/integration-doc",
+          "model": "markdown-v1",
+          "promptSha256": "04176df77bb77929b54c3f739650327f3dc45807376b1617699c362362ad1369",
+          "taskSha256": "edf36b107328295a8016de0930d104c174c358619bb410035ca694ae1eddde9b",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "012e3b19024771bfbfae00f07611548975ca6d397533e7ab4f908e97da1a6439"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "docs/integration.md",
+              "sha256": "e95adaadc8f20a6b702cdaadfd8f140aa9f70ed864453aa8a9d6ae1b0947bee9"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "cec4761fd1f22eb512ad8b3ef8f33b25b3570592429e2efab29662334134dab2",
+          "outputsDigest": "b94bc093e2f302fa508464bba85792b7e79236a383f7b547f0f6d5c24e4ce019",
+          "receiptDigest": "2269c97ff12f192b066fb1f5c2540cd0caa8aaedfbc7069b51a0aa1f4b00fa26"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "docs/integration.md",
+            "sha256": "e95adaadc8f20a6b702cdaadfd8f140aa9f70ed864453aa8a9d6ae1b0947bee9"
+          }
+        ],
+        "effectiveOutputsDigest": "b94bc093e2f302fa508464bba85792b7e79236a383f7b547f0f6d5c24e4ce019",
+        "status": "unverified",
+        "evidenceDigest": "8179e071634c2b9004282a0944965d52c694ae508d9dd7a294079f5f522e11a2"
+      },
+      "entryDigest": "ef9cb8448ae5ddb5f87c47258a614f1f57229534168308c51ff45601e61ce7be"
+    },
+    "key1_f5b457567dd358349bd98b31fba991abecc64a5af9c4aec7dd1325c491e04827": {
+      "stepKey": "key1_f5b457567dd358349bd98b31fba991abecc64a5af9c4aec7dd1325c491e04827",
+      "stepId": "rules",
+      "action": "smithers/rules",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/d2f0bc09ebbb125a6ac8025147447f172871b45c1054ae9055c9dbf314f3204f",
+      "recordedEventSeq": 6,
+      "createdAtMs": 1797489940759,
+      "outputs": [
+        {
+          "path": "settings.json",
+          "sha256": "92e8889fcd3cd46a1d7d7d596e2801c40c1f384199ea6d2ea8f87ab087b85e23"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_f5b457567dd358349bd98b31fba991abecc64a5af9c4aec7dd1325c491e04827",
+        "stepId": "rules",
+        "action": "smithers/rules",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "67642a75b59af84353275d4be6cb6a67fc8966e29e1b3ad502b8a53ce263cb66",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "95cc48b81d1c7271a348f923dd4638caa03700cb1949ddb7b71b1011a36c0754",
+        "inputs": [],
+        "evidenceDigest": "37291e817fa14e9ee1b1b69f5e727687decbd5b05f16002abc066427fce8df30",
+        "receiptDigest": "1b974c25a8364ee4da6be7ba0de5aae0915609e593dfc940acc839cd0fe44f42",
+        "recipeDigest": "8857ed50d2dc4ce8709e0a16f727baf972a8cde2d664c4dfe4de7f5c78b08241",
+        "outputsDigest": "373af5e1e11ba576480513f4e5a81ce1955ff8eebc17b7fec94d3dcb079e5274"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+        "generation": {
+          "version": 1,
+          "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+          "action": "smithers/rules",
+          "model": "markdown-v1",
+          "promptSha256": "67642a75b59af84353275d4be6cb6a67fc8966e29e1b3ad502b8a53ce263cb66",
+          "taskSha256": "95cc48b81d1c7271a348f923dd4638caa03700cb1949ddb7b71b1011a36c0754",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [],
+          "outputs": [
+            {
+              "path": "settings.json",
+              "sha256": "92e8889fcd3cd46a1d7d7d596e2801c40c1f384199ea6d2ea8f87ab087b85e23"
+            }
+          ],
+          "origin": {
+            "executionId": "product-javascript-edcb755b-2612-4122-a7c4-b9fdebc46ba9",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "8857ed50d2dc4ce8709e0a16f727baf972a8cde2d664c4dfe4de7f5c78b08241",
+          "outputsDigest": "373af5e1e11ba576480513f4e5a81ce1955ff8eebc17b7fec94d3dcb079e5274",
+          "receiptDigest": "1b974c25a8364ee4da6be7ba0de5aae0915609e593dfc940acc839cd0fe44f42"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "settings.json",
+            "sha256": "92e8889fcd3cd46a1d7d7d596e2801c40c1f384199ea6d2ea8f87ab087b85e23"
+          }
+        ],
+        "effectiveOutputsDigest": "373af5e1e11ba576480513f4e5a81ce1955ff8eebc17b7fec94d3dcb079e5274",
+        "status": "unverified",
+        "evidenceDigest": "37291e817fa14e9ee1b1b69f5e727687decbd5b05f16002abc066427fce8df30"
+      },
+      "entryDigest": "d52d968663a131ed323a269eac6cbde685111bd30bb0a6737317b636febe9016"
+    }
+  }
+}

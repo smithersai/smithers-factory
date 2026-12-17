@@ -1,0 +1,9 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import {validate} from "../src/graph.mjs"
+test("topological order",()=>{
+ const task=(id,...deps)=>({id,deps,version:"v1",run:()=>1})
+ const a=task("a"),b=task("b","a"),c=task("c","a"),d=task("d","b","c")
+ assert.deepEqual(validate([d,b,c,a]),[a,b,c,d])
+ for(const items of [[a,a],[b],[task("b","a"),task("a","b")],[a,task("b","a","a")]])assert.throws(()=>validate(items))
+})

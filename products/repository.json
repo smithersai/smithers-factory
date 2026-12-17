@@ -1,0 +1,42 @@
+{
+  "id": "smithers",
+  "architecture": "incremental-graph",
+  "scope": "repository",
+  "language": "javascript",
+  "files": {
+    "contracts": "src/contracts.mjs",
+    "graph": "src/graph.mjs",
+    "journal": "src/journal.mjs",
+    "canonical": "src/canonical.mjs",
+    "plan": "src/plan.mjs",
+    "flow": "src/flow.mjs",
+    "engine": "src/engine.mjs",
+    "store": "src/store.mjs",
+    "events": "src/events.mjs",
+    "artifacts": "src/artifacts.mjs",
+    "cache": "src/cache.mjs",
+    "capability": "src/capability.mjs",
+    "sandbox": "src/sandbox.mjs",
+    "sync": "src/sync.mjs",
+    "branch": "src/branch.mjs",
+    "queue": "src/queue.mjs",
+    "model": "src/model.mjs",
+    "agent": "src/agent.mjs",
+    "triggers": "src/triggers.mjs",
+    "build": "src/build.mjs",
+    "evals": "src/evals.mjs",
+    "control": "src/control.mjs",
+    "mcp": "src/mcp.mjs",
+    "ui": "src/ui.mjs",
+    "application": "src/application.mjs",
+    "integration": "src/index.mjs"
+  },
+  "settings": {
+    "jobs": 4
+  },
+  "linkSources": true,
+  "choices": {
+    "contracts": "repository",
+    "integration": "repository"
+  }
+}
