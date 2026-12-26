@@ -7,4 +7,7 @@ const tasks = [
   task("square", ["value"], (x) => x.value ** 2),
   task("sum", ["double", "square"], (x) => x.double + x.square),
 ]
-for (let i = 0; i < 2; i++) console.log(await execute(tasks, "demo"))
+const result = []
+for (let i = 0; i < 2; i++) result.push(await execute(tasks, "demo"))
+if (process.argv.includes("--json")) console.log(JSON.stringify(result))
+else for (const pass of result) console.log(pass)
