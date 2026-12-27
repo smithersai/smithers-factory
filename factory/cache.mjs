@@ -14,10 +14,10 @@ import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import { lstatSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { FACTORY_VERSION } from "../dist/Factory.js"
+import { FACTORY_VERSION, SEED_FORMAT, STEP_KEY_SCHEMA } from "./cache-format.mjs"
 import * as Evidence from "@smthrs/agent/GenerationEvidence"
 
-export const SEED_FORMAT = "smithers-product-factory-seed/v1"
+export { SEED_FORMAT }
 
 export function sha256(data) {
   return createHash("sha256").update(data).digest("hex")
@@ -99,7 +99,7 @@ export function computeStepKey({
 
   return StepKey.content({
     body: {
-      schema: "smithers-product-factory/step-key/v1",
+      schema: STEP_KEY_SCHEMA,
       factoryVersion: FACTORY_VERSION,
       action: step.actionName,
       stepId: step.id,
