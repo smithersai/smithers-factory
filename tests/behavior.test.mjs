@@ -403,3 +403,77 @@ test("bundle freshness distinguishes a stale runtime from changed flow inputs", 
   writeFileSync(join(root, "Factory.vibe"), "changed flow source\n")
   assert.throws(() => currentBundle(root), /VibeLang inputs changed/)
 })
+
+test("a partial recording reuses completed answers without the original answer files", async (t) => {
+  const root = planningWorkspace(t)
+  await plan(root, "--cold", "--packets", "first")
+  const first = readJSON(join(root, "first", "contracts-test.json"))
+  mkdirSync(join(root, "answers"))
+  const path = join(root, "answers", first.stepKey + ".txt")
+  writeFileSync(path, "// recorded test\n")
+  const record = (...args) => runNode(process.execPath,
+    [join(repo, "factory.mjs"), "record", "--answers", "answers", ...args],
+    { cwd: root, env: {}, timeout: 20000 },
+  )
+  await assert.rejects(record("--cold", "--out", "partial"), /Answer required for contracts at/)
+  const records = join(root, "partial", "records")
+  assert.equal(readJSON(records + ".identity.json").provider, "interactive")
+  rmSync(path)
+  const output = await plan(root, "--records", records, "--packets", "next")
+  assert.match(output, /^reuse\s+contracts-test\s/m)
+  const second = readJSON(join(root, "next", "contracts.json"))
+  writeFileSync(join(root, "answers", second.stepKey + ".txt"), "// recorded implementation\n")
+  await assert.rejects(record("--records", records, "--out", "continued"), /Answer required for/)
+  const steps = readJSON(join(root, "continued", "run-report.json")).completedSteps
+  assert.ok(steps.some((s) => s.stepId === "contracts-test" && s.cache === "hit"))
+  assert.ok(steps.some((s) => s.stepId === "contracts" && s.cache === "miss"))
+})
+
+test("start rejects --port because the demo does not listen on a socket", async (t) => {
+  const root = planningWorkspace(t)
+  await assert.rejects(
+    runNode(process.execPath, [join(repo, "factory.mjs"), "start", "--port", "8080"], { cwd: root, env: {} }),
+    /Unknown option '--port'/,
+  )
+  assert.equal(existsSync(join(root, ".vibe")), false)
+})
+
+async function recordedBuild(t) {
+  const dir = scratch(t)
+  const { verify, runFactory, authorSettings } = await loadRuntime()
+  const seedDir = join(repo, "records")
+  const report = await runFactory({
+    product: defaultProduct, author: authorSettings({}), seedDir,
+    expectedSeedDigest: readFileSync(seedDir + ".sha256", "utf8").trim(),
+    outDir: join(dir, "build"),
+  })
+  return { verify, report, dir }
+}
+
+test("verification time excludes startup and the build", async (t) => {
+  const { verify, report } = await recordedBuild(t)
+  const success = await verify(defaultProduct, report)
+  assert.ok(success.totalMs > 0 && success.totalMs <= success.elapsedMs)
+})
+
+test("a failed verification report includes the gate and diagnostic tail", async (t) => {
+  const { verify, report, dir } = await recordedBuild(t)
+  const product = { ...defaultProduct, files: { broken: "broken.mjs" } }
+  const declaration = "const " + "x".repeat(4050) + "TAIL_MARKER = 1;\n"
+  writeFileSync(join(report.workDir, product.files.broken), declaration.repeat(2))
+  await assert.rejects(verify(product, report))
+  const failed = readJSON(join(dir, "build", "ci-report.json"))
+  assert.equal(failed.passed, false)
+  assert.match(failed.error, /compile/)
+  assert.match(failed.error, /TAIL_MARKER/)
+})
+
+test("the initial input audit records a failure before running any gates", async (t) => {
+  const { verify, report, dir } = await recordedBuild(t)
+  writeFileSync(join(report.workDir, "settings.json"), "{}")
+  await assert.rejects(verify(defaultProduct, report), /Changed input settings\.json/)
+  const failed = readJSON(join(dir, "build", "ci-report.json"))
+  assert.equal(failed.passed, false)
+  assert.deepEqual(failed.checks, {})
+  assert.match(failed.error, /Changed input settings\.json/)
+})
