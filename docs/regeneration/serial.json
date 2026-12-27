@@ -1,0 +1,102 @@
+{
+  "schema": "smithers/regeneration/1",
+  "profile": "serial",
+  "upstream": "smithersai/smithers",
+  "revision": "6eb4db6bc9f0ca6011846e23a348ae5b4bd61c76",
+  "scope": "recorded-example",
+  "counts": {
+    "upstream": 15944,
+    "output": 8,
+    "generated": 0,
+    "reused": 8,
+    "copied": 0,
+    "identical": 0,
+    "missing": 15944,
+    "divergent": 0,
+    "additional": 8
+  },
+  "generated": [],
+  "reused": [
+    "tests/contracts.test.mjs",
+    "src/contracts.mjs",
+    "tests/graph.test.mjs",
+    "src/graph.mjs",
+    "tests/journal.test.mjs",
+    "src/journal.mjs",
+    "tests/integration.test.mjs",
+    "src/index.mjs"
+  ],
+  "copied": [],
+  "identical": [],
+  "missing": 15944,
+  "divergent": [],
+  "additional": [
+    "src/contracts.mjs",
+    "src/graph.mjs",
+    "src/index.mjs",
+    "src/journal.mjs",
+    "tests/contracts.test.mjs",
+    "tests/graph.test.mjs",
+    "tests/integration.test.mjs",
+    "tests/journal.test.mjs"
+  ],
+  "compilerOutputs": [],
+  "blobs": {
+    "src/contracts.mjs": {
+      "output": "b9bdf4da720bf6698f6197ba63be83cab7edc888",
+      "upstream": null
+    },
+    "src/graph.mjs": {
+      "output": "a5df4be98c22dd27710dc362f7618d54d1ddfa3e",
+      "upstream": null
+    },
+    "src/index.mjs": {
+      "output": "8b01d4f1ed94272f68b16f2193c73cd6e38491ef",
+      "upstream": null
+    },
+    "src/journal.mjs": {
+      "output": "94dc8d0650d67dd9d9216de6f280ed4266008018",
+      "upstream": null
+    },
+    "tests/contracts.test.mjs": {
+      "output": "c16b8bb8242985b96dcac9b12885dd3f15b01f95",
+      "upstream": null
+    },
+    "tests/graph.test.mjs": {
+      "output": "fdaf8f3e6448d3bf1790ab80289ee7a14d9c047d",
+      "upstream": null
+    },
+    "tests/integration.test.mjs": {
+      "output": "59e824f7c432552c290aecd2a872620644f856ae",
+      "upstream": null
+    },
+    "tests/journal.test.mjs": {
+      "output": "05b3f0921a78f97869d32553bf8c4f0afb8dd8bd",
+      "upstream": null
+    }
+  },
+  "repeat": {
+    "identical": 8,
+    "total": 8,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "equal": true,
+    "passed": true
+  },
+  "behavior": {
+    "passed": true,
+    "first": {
+      "compile": true,
+      "acceptance": true,
+      "unit": 5
+    },
+    "second": {
+      "compile": true,
+      "acceptance": true,
+      "unit": 5
+    }
+  },
+  "sourceParity": false,
+  "missingPathsSha256": "947ac0f4b3a15eaeaa473d0e613fba96d6db9b7ff12edd06b60d025d8528e74a"
+}

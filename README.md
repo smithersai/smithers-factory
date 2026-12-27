@@ -45,6 +45,31 @@ The first command replays the tested interface in isolation. The second exports 
 
 [Smithers graph](Factory.vibe) · [Acceptance checks](checks/accept.mjs) · [Provenance](NOTICE.md)
 
+## Prove a real module from scratch
+
+The [capability recipe](recipes/capabilities.json) expands namespaces and retry rules into eight TypeScript modules. The checks exercise 21 actions, 30 selectors, rejected inputs, grant-store errors and the idempotency rule.
+
+Run these commands from the factory root after setup. Use fetched clones of the corresponding upstream repositories. A shallow clone with `--filter=blob:none --no-checkout` works.
+
+```sh
+git -C ../smithers fetch origin main
+node tools/prove.mjs default ../smithers
+node tools/prove.mjs serial ../smithers
+node tools/prove.mjs repository ../smithers
+```
+
+| Profile | Scope | Exact source paths | Behavior on both runs |
+| --- | --- | ---: | --- |
+| [default](docs/regeneration/default.json) | recorded-example | 0 / 15,944 | Passed |
+| [serial](docs/regeneration/serial.json) | recorded-example | 0 / 15,944 | Passed |
+| [repository](docs/regeneration/repository.json) | module | 8 / 15,944 | Passed |
+
+Each run writes two clean workspaces under `.vibe`. The module generator reads local rules and templates only. The recorded examples reuse the eight source and test files from their verified actions. Both paths run behavior checks before inspecting the upstream Git tree. No upstream files are copied or executed. Compiler products are listed separately.
+
+Open `comparison.json` beside the printed summary for every path. Generated, reused and copied describe origin. Identical, divergent, additional and missing compare paths and Git blobs with the fetched revision. The compact summaries retain the missing count and SHA-256 of the sorted JSON path list. Tests check the published blob IDs offline. To refresh a summary, review the full comparison before replacing its file under `docs/regeneration`.
+
+Exit 1 signals a failed check or unstable build. Exit 2 signals upstream drift in an emitted module, or any source difference when `REQUIRE_SOURCE_PARITY=1` is set. These module proofs cover selected files of the wider architecture. They do not establish equivalence for an entire repository or fill the independent authoring requests.
+
 ## Check regeneration against upstream
 
 After installing dependencies and compiling the factory, point it at an existing [smithersai/smithers](https://github.com/smithersai/smithers) clone. Refresh the remote tracking branch first.

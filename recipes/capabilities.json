@@ -1,0 +1,16 @@
+{
+  "operations": {
+    "fs": ["read", "write"],
+    "net": ["get", "post", "private"],
+    "model": ["call"],
+    "memory": ["read", "write"],
+    "messages": ["read", "write"],
+    "proc": ["spawn"],
+    "jj": ["status", "diff", "snapshot", "restore", "workspace-add", "workspace-forget", "root", "revert", "op-restore"],
+    "remote": ["acquire"]
+  },
+  "tiers": ["sealed", "compensable", "irreversible"],
+  "requiresKey": "irreversible",
+  "decisions": ["allow", "deny", "ask"],
+  "storeErrors": ["duplicate_request", "request_not_found", "journal_failed", "store_closed", "invalid_resolution"]
+}

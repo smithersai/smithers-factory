@@ -1,0 +1,108 @@
+{
+  "schema": "smithers/regeneration/1",
+  "profile": "repository",
+  "upstream": "smithersai/smithers",
+  "revision": "6eb4db6bc9f0ca6011846e23a348ae5b4bd61c76",
+  "scope": "module",
+  "counts": {
+    "upstream": 15944,
+    "output": 8,
+    "generated": 8,
+    "reused": 0,
+    "copied": 0,
+    "identical": 8,
+    "missing": 15936,
+    "divergent": 0,
+    "additional": 0
+  },
+  "generated": [
+    "packages/smithers/flows/capability/src/Action.ts",
+    "packages/smithers/flows/capability/src/EffectTier.ts",
+    "packages/smithers/flows/capability/src/GrantStoreErrorCode.ts",
+    "packages/smithers/flows/capability/src/PatternAction.ts",
+    "packages/smithers/flows/capability/src/RuleEffect.ts",
+    "packages/smithers/flows/capability/src/internal/isAction.ts",
+    "packages/smithers/flows/capability/src/internal/isPatternAction.ts",
+    "packages/smithers/flows/capability/src/requiresIdempotencyKey.ts"
+  ],
+  "reused": [],
+  "copied": [],
+  "identical": [
+    "packages/smithers/flows/capability/src/Action.ts",
+    "packages/smithers/flows/capability/src/EffectTier.ts",
+    "packages/smithers/flows/capability/src/GrantStoreErrorCode.ts",
+    "packages/smithers/flows/capability/src/PatternAction.ts",
+    "packages/smithers/flows/capability/src/RuleEffect.ts",
+    "packages/smithers/flows/capability/src/internal/isAction.ts",
+    "packages/smithers/flows/capability/src/internal/isPatternAction.ts",
+    "packages/smithers/flows/capability/src/requiresIdempotencyKey.ts"
+  ],
+  "missing": 15936,
+  "divergent": [],
+  "additional": [],
+  "compilerOutputs": [],
+  "blobs": {
+    "packages/smithers/flows/capability/src/Action.ts": {
+      "output": "2eb9663a9a832f54bc531845b0b4849029124c1e",
+      "upstream": "2eb9663a9a832f54bc531845b0b4849029124c1e"
+    },
+    "packages/smithers/flows/capability/src/EffectTier.ts": {
+      "output": "f1990564b11e06c3493b11fce15111364939de9d",
+      "upstream": "f1990564b11e06c3493b11fce15111364939de9d"
+    },
+    "packages/smithers/flows/capability/src/GrantStoreErrorCode.ts": {
+      "output": "36a7db419104c571d915c1197ee84a204fc1b776",
+      "upstream": "36a7db419104c571d915c1197ee84a204fc1b776"
+    },
+    "packages/smithers/flows/capability/src/PatternAction.ts": {
+      "output": "7caa1a588705b3117cd7362bbe7573c7f70d28b9",
+      "upstream": "7caa1a588705b3117cd7362bbe7573c7f70d28b9"
+    },
+    "packages/smithers/flows/capability/src/RuleEffect.ts": {
+      "output": "f1aeec040dabe48a2d2b1e617ae88fdfaa4511ac",
+      "upstream": "f1aeec040dabe48a2d2b1e617ae88fdfaa4511ac"
+    },
+    "packages/smithers/flows/capability/src/internal/isAction.ts": {
+      "output": "126409f8e3a1c7cafa8a418f4100b6d19aea998d",
+      "upstream": "126409f8e3a1c7cafa8a418f4100b6d19aea998d"
+    },
+    "packages/smithers/flows/capability/src/internal/isPatternAction.ts": {
+      "output": "4a9ad89b10d386cdc0782372f1abdfac5849d523",
+      "upstream": "4a9ad89b10d386cdc0782372f1abdfac5849d523"
+    },
+    "packages/smithers/flows/capability/src/requiresIdempotencyKey.ts": {
+      "output": "496cbee9f01365a6b77af7060c38567045524f90",
+      "upstream": "496cbee9f01365a6b77af7060c38567045524f90"
+    }
+  },
+  "repeat": {
+    "identical": 8,
+    "total": 8,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "equal": true,
+    "passed": true
+  },
+  "behavior": {
+    "passed": true,
+    "first": {
+      "exactActions": 21,
+      "selectors": 30,
+      "invalidSelectors": 5,
+      "tiers": 3,
+      "ruleEffects": 3,
+      "grantStoreErrors": 5
+    },
+    "second": {
+      "exactActions": 21,
+      "selectors": 30,
+      "invalidSelectors": 5,
+      "tiers": 3,
+      "ruleEffects": 3,
+      "grantStoreErrors": 5
+    }
+  },
+  "sourceParity": false,
+  "missingPathsSha256": "730ce494c93f8700432a39a5c3e6c210fa71e678aad6d53b29f52b7c6b4d0201"
+}
