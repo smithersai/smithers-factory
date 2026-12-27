@@ -406,7 +406,7 @@ test("bundle freshness distinguishes a stale runtime from changed flow inputs", 
 
 test("a partial recording reuses completed answers without the original answer files", async (t) => {
   const root = planningWorkspace(t)
-  await plan(root, "--cold", "--packets", "first")
+  await plan(root, "--cold", "--model", "local-fixture", "--packets", "first")
   const first = readJSON(join(root, "first", "contracts-test.json"))
   mkdirSync(join(root, "answers"))
   const path = join(root, "answers", first.stepKey + ".txt")
@@ -415,7 +415,7 @@ test("a partial recording reuses completed answers without the original answer f
     [join(repo, "factory.mjs"), "record", "--answers", "answers", ...args],
     { cwd: root, env: {}, timeout: 20000 },
   )
-  await assert.rejects(record("--cold", "--out", "partial"), /Answer required for contracts at/)
+  await assert.rejects(record("--cold", "--model", "local-fixture", "--out", "partial"), /Answer required for contracts at/)
   const records = join(root, "partial", "records")
   assert.equal(readJSON(records + ".identity.json").provider, "interactive")
   rmSync(path)
@@ -423,7 +423,7 @@ test("a partial recording reuses completed answers without the original answer f
   assert.match(output, /^reuse\s+contracts-test\s/m)
   const second = readJSON(join(root, "next", "contracts.json"))
   writeFileSync(join(root, "answers", second.stepKey + ".txt"), "// recorded implementation\n")
-  await assert.rejects(record("--records", records, "--out", "continued"), /Answer required for/)
+  await assert.rejects(record("--records", records + "/", "--out", "continued"), /Answer required for/)
   const steps = readJSON(join(root, "continued", "run-report.json")).completedSteps
   assert.ok(steps.some((s) => s.stepId === "contracts-test" && s.cache === "hit"))
   assert.ok(steps.some((s) => s.stepId === "contracts" && s.cache === "miss"))
