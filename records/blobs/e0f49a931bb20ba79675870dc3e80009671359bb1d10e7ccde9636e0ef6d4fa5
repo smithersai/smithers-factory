@@ -1,0 +1,20 @@
+import { digest } from "./contracts.mjs"
+export function create({} = {}) {
+  function encode({ value }) {
+    digest(value)
+    function print(x) {
+      if (Array.isArray(x)) return "[" + x.map(print).join(",") + "]"
+      if (!x || typeof x !== "object") return JSON.stringify(x)
+      return (
+        "{" +
+        Object.keys(x)
+          .sort()
+          .map((k) => JSON.stringify(k) + ":" + print(x[k]))
+          .join(",") +
+        "}"
+      )
+    }
+    return print(value)
+  }
+  return { encode, identity: ({ value, version = 1 }) => digest([version, value]) }
+}

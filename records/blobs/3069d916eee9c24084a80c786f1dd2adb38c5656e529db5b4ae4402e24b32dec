@@ -1,0 +1,97 @@
+import { digest, connect } from "./contracts.mjs"
+import { open } from "./journal.mjs"
+import { validate } from "./graph.mjs"
+import defaults from "../settings.json" with { type: "json" }
+import { create as make_canonical } from "./canonical.mjs"
+import { create as make_plan } from "./plan.mjs"
+import { create as make_flow } from "./flow.mjs"
+import { create as make_engine } from "./engine.mjs"
+import { create as make_store } from "./store.mjs"
+import { create as make_events } from "./events.mjs"
+import { create as make_artifacts } from "./artifacts.mjs"
+import { create as make_cache } from "./cache.mjs"
+import { create as make_capability } from "./capability.mjs"
+import { create as make_sandbox } from "./sandbox.mjs"
+import { create as make_sync } from "./sync.mjs"
+import { create as make_branch } from "./branch.mjs"
+import { create as make_queue } from "./queue.mjs"
+import { create as make_model } from "./model.mjs"
+import { create as make_agent } from "./agent.mjs"
+import { create as make_triggers } from "./triggers.mjs"
+import { create as make_build } from "./build.mjs"
+import { create as make_evals } from "./evals.mjs"
+import { create as make_control } from "./control.mjs"
+import { create as make_mcp } from "./mcp.mjs"
+import { create as make_ui } from "./ui.mjs"
+import { create as make_application } from "./application.mjs"
+export function assemble(options = {}) {
+  const events = make_events(options.events),
+    engine = make_engine(options.engine)
+  const control = make_control({ read: events.read, cancel: engine.cancel })
+  return connect({
+    events,
+    engine,
+    control,
+    flow: make_flow({ validate }),
+    application: make_application({ cancel: (id) => engine.cancel({ id }), ...options.application }),
+    mcp: make_mcp({ inspect: control.inspect }),
+    canonical: make_canonical(options.canonical),
+    plan: make_plan(options.plan),
+    store: make_store(options.store),
+    artifacts: make_artifacts(options.artifacts),
+    cache: make_cache(options.cache),
+    capability: make_capability(options.capability),
+    sandbox: make_sandbox(options.sandbox),
+    sync: make_sync(options.sync),
+    branch: make_branch(options.branch),
+    queue: make_queue(options.queue),
+    model: make_model(options.model),
+    agent: make_agent(options.agent),
+    triggers: make_triggers(options.triggers),
+    build: make_build(options.build),
+    evals: make_evals(options.evals),
+    ui: make_ui(options.ui),
+  })
+}
+export async function execute(tasks, path, { jobs = defaults.jobs } = {}) {
+  const sorted = validate(tasks)
+  if (
+    !Number.isSafeInteger(jobs) ||
+    jobs < 1 ||
+    tasks.some((t) => t.external || typeof t.run !== "function" || !t.version)
+  )
+    throw Error("Expected versioned local tasks and positive concurrency")
+  const journal = open(path),
+    values = new Map(),
+    active = new Map(),
+    pending = new Set(sorted)
+  let hits = 0
+  async function run(t) {
+    const args = Object.fromEntries([...t.deps].sort().map((id) => [id, structuredClone(values.get(id))]))
+    const key = digest([t.id, t.version, args])
+    let result = journal.read(key)
+    if (result !== undefined) hits++
+    else {
+      result = await t.run(args)
+      journal.write(key, result)
+    }
+    values.set(t.id, structuredClone(result))
+  }
+  try {
+    while (pending.size || active.size) {
+      for (const task of pending) {
+        if (active.size === jobs) break
+        if (!task.deps.every((id) => values.has(id))) continue
+        pending.delete(task)
+        active.set(
+          task,
+          run(task).then(() => task),
+        )
+      }
+      active.delete(await Promise.race(active.values()))
+    }
+  } finally {
+    await Promise.allSettled(active.values())
+  }
+  return { values: Object.fromEntries(values), hits }
+}

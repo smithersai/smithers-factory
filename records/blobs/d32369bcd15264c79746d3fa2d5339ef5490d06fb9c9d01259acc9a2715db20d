@@ -1,0 +1,15 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/triggers.mjs"
+test("durable delivery deduplication and expiry", async (t) => {
+  let seen = new Map(),
+    n = 0,
+    event = { id: "1", topic: "save", expires: 3 }
+  for (let i = 0; i < 2; i++) {
+    let t = create({ seen, now: () => 2 })
+    t.register({ topic: "save", launch: () => ++n })
+    assert.equal(await t.dispatch(event), 1)
+    await assert.rejects(t.dispatch({ ...event, id: "2", expires: 1 }))
+  }
+  assert.equal(n, 1)
+})

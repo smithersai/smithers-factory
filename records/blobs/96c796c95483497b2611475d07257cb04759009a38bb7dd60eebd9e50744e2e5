@@ -1,0 +1,11 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/model.mjs"
+test("reservations exclude concurrent overspend and unknown usage", async (t) => {
+  let m = create({ budget: 5 })
+  m.reserve({ id: "a", cost: 4 })
+  assert.throws(() => m.reserve({ id: "b", cost: 2 }))
+  assert.throws(() => m.reconcile({ id: "a" }))
+  assert.deepEqual(m.reconcile({ id: "a", cost: 0, secret: "token" }), { id: "a", cost: 0 })
+  m.reserve({ id: "b", cost: 5 })
+})

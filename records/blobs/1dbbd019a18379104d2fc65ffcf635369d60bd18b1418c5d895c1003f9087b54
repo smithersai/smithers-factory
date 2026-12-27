@@ -1,0 +1,7 @@
+# Flow
+
+Expose typed actions and flows with explicit payloads, errors, captures and nested calls.
+
+[Upstream responsibility](https://github.com/smithersai/smithers/tree/2687a4663539d6f7d09d87c3de0967fe33e05e9a/packages/smithers/flows/flow)
+
+Export create(dependencies) returning methods declare, call. Each takes one input object and optional context. Use the shared contracts module for wiring.

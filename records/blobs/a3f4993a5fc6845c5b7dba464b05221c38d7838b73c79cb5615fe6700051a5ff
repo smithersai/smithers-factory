@@ -1,0 +1,42 @@
+export function create({ provider } = {}) {
+  const active = new Set()
+  async function release({ handle }) {
+    if (active.delete(handle)) await provider.release(handle)
+  }
+  async function acquire({ signal, mounts = [], timeout = 30000 }) {
+    if (
+      !provider ||
+      !provider.release ||
+      !Number.isSafeInteger(timeout) ||
+      timeout <= 0 ||
+      mounts.some((m) => typeof m.readonly !== "boolean")
+    )
+      throw Error("Unsupported provider or request")
+    const deadline = AbortSignal.timeout(timeout),
+      guard = signal ? AbortSignal.any([signal, deadline]) : deadline
+    guard.throwIfAborted()
+    const task = Promise.resolve(provider.acquire({ mounts: structuredClone(mounts), signal: guard })).then(
+      async (handle) => {
+        active.add(handle)
+        if (guard.aborted) {
+          await release({ handle })
+          guard.throwIfAborted()
+        }
+        return handle
+      },
+    )
+    let stop
+    try {
+      return await Promise.race([
+        task,
+        new Promise((_, reject) => {
+          stop = () => reject(guard.reason)
+          guard.addEventListener("abort", stop, { once: true })
+        }),
+      ])
+    } finally {
+      guard.removeEventListener("abort", stop)
+    }
+  }
+  return { acquire, release }
+}

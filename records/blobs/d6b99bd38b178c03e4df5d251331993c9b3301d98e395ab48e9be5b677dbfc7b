@@ -1,0 +1,11 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/queue.mjs"
+test("require current approval at queue head", async (t) => {
+  let q = create()
+  q.enqueue({ id: "first", head: "a" })
+  q.enqueue({ id: "second", head: "a" })
+  assert.throws(() => q.validate({ id: "first", head: "b", approved: "a" }))
+  assert.throws(() => q.validate({ id: "second", head: "a", approved: "a" }))
+  assert(q.validate({ id: "first", head: "a", approved: "a" }))
+})

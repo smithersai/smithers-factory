@@ -1,0 +1,15 @@
+export function create({} = {}) {
+  return {
+    async evaluate({ artifact, build, checks }) {
+      if (!artifact || !checks?.length) return { artifact, status: "inconclusive" }
+      const pass =
+        build && (await Promise.all(checks.map((check) => check(artifact)))).every((x) => x === true)
+      return { artifact, status: pass ? "pass" : "fail" }
+    },
+    compare({ expected, artifact, results }) {
+      if (!expected || expected !== results.length || results.some((x) => x.artifact !== artifact))
+        throw Error("Incomplete or stale results")
+      return results.filter((x) => x.status === "pass").length
+    },
+  }
+}

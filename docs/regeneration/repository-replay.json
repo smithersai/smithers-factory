@@ -1,0 +1,366 @@
+{
+  "schema": "smithers/regeneration/1",
+  "profile": "repository-replay",
+  "upstream": "smithersai/smithers",
+  "revision": "6eb4db6bc9f0ca6011846e23a348ae5b4bd61c76",
+  "scope": "recorded-architecture",
+  "counts": {
+    "upstream": 15944,
+    "output": 52,
+    "generated": 0,
+    "reused": 52,
+    "copied": 0,
+    "identical": 0,
+    "missing": 15944,
+    "divergent": 0,
+    "additional": 52
+  },
+  "generated": [],
+  "reused": [
+    "tests/contracts.test.mjs",
+    "src/contracts.mjs",
+    "tests/graph.test.mjs",
+    "src/graph.mjs",
+    "tests/journal.test.mjs",
+    "src/journal.mjs",
+    "tests/canonical.test.mjs",
+    "src/canonical.mjs",
+    "tests/plan.test.mjs",
+    "src/plan.mjs",
+    "tests/flow.test.mjs",
+    "src/flow.mjs",
+    "tests/engine.test.mjs",
+    "src/engine.mjs",
+    "tests/store.test.mjs",
+    "src/store.mjs",
+    "tests/events.test.mjs",
+    "src/events.mjs",
+    "tests/artifacts.test.mjs",
+    "src/artifacts.mjs",
+    "tests/cache.test.mjs",
+    "src/cache.mjs",
+    "tests/capability.test.mjs",
+    "src/capability.mjs",
+    "tests/sandbox.test.mjs",
+    "src/sandbox.mjs",
+    "tests/sync.test.mjs",
+    "src/sync.mjs",
+    "tests/branch.test.mjs",
+    "src/branch.mjs",
+    "tests/queue.test.mjs",
+    "src/queue.mjs",
+    "tests/model.test.mjs",
+    "src/model.mjs",
+    "tests/agent.test.mjs",
+    "src/agent.mjs",
+    "tests/triggers.test.mjs",
+    "src/triggers.mjs",
+    "tests/build.test.mjs",
+    "src/build.mjs",
+    "tests/evals.test.mjs",
+    "src/evals.mjs",
+    "tests/control.test.mjs",
+    "src/control.mjs",
+    "tests/mcp.test.mjs",
+    "src/mcp.mjs",
+    "tests/ui.test.mjs",
+    "src/ui.mjs",
+    "tests/application.test.mjs",
+    "src/application.mjs",
+    "tests/integration.test.mjs",
+    "src/index.mjs"
+  ],
+  "copied": [],
+  "identical": [],
+  "missing": 15944,
+  "divergent": [],
+  "additional": [
+    "src/agent.mjs",
+    "src/application.mjs",
+    "src/artifacts.mjs",
+    "src/branch.mjs",
+    "src/build.mjs",
+    "src/cache.mjs",
+    "src/canonical.mjs",
+    "src/capability.mjs",
+    "src/contracts.mjs",
+    "src/control.mjs",
+    "src/engine.mjs",
+    "src/evals.mjs",
+    "src/events.mjs",
+    "src/flow.mjs",
+    "src/graph.mjs",
+    "src/index.mjs",
+    "src/journal.mjs",
+    "src/mcp.mjs",
+    "src/model.mjs",
+    "src/plan.mjs",
+    "src/queue.mjs",
+    "src/sandbox.mjs",
+    "src/store.mjs",
+    "src/sync.mjs",
+    "src/triggers.mjs",
+    "src/ui.mjs",
+    "tests/agent.test.mjs",
+    "tests/application.test.mjs",
+    "tests/artifacts.test.mjs",
+    "tests/branch.test.mjs",
+    "tests/build.test.mjs",
+    "tests/cache.test.mjs",
+    "tests/canonical.test.mjs",
+    "tests/capability.test.mjs",
+    "tests/contracts.test.mjs",
+    "tests/control.test.mjs",
+    "tests/engine.test.mjs",
+    "tests/evals.test.mjs",
+    "tests/events.test.mjs",
+    "tests/flow.test.mjs",
+    "tests/graph.test.mjs",
+    "tests/integration.test.mjs",
+    "tests/journal.test.mjs",
+    "tests/mcp.test.mjs",
+    "tests/model.test.mjs",
+    "tests/plan.test.mjs",
+    "tests/queue.test.mjs",
+    "tests/sandbox.test.mjs",
+    "tests/store.test.mjs",
+    "tests/sync.test.mjs",
+    "tests/triggers.test.mjs",
+    "tests/ui.test.mjs"
+  ],
+  "compilerOutputs": [],
+  "blobs": {
+    "src/agent.mjs": {
+      "output": "a88873cb018d83140a7582dcd58f46fd620ae985",
+      "upstream": null
+    },
+    "src/application.mjs": {
+      "output": "7732bbace6c70fbc19f6405116f2c6c030207d13",
+      "upstream": null
+    },
+    "src/artifacts.mjs": {
+      "output": "2aa45747cf70a0ca3671e5fd9d0f9bdb0063f106",
+      "upstream": null
+    },
+    "src/branch.mjs": {
+      "output": "f859a26adb9df91b7ce0d402976ae4f6bf0db06f",
+      "upstream": null
+    },
+    "src/build.mjs": {
+      "output": "8f35ddc87088bbbcaa78b599c73ccdcaae10f7ad",
+      "upstream": null
+    },
+    "src/cache.mjs": {
+      "output": "4b60e21f6351a70da7d1fbdf3fd1a9259698aa13",
+      "upstream": null
+    },
+    "src/canonical.mjs": {
+      "output": "a15926e532df61279ca537a55c3a19e4a2c31c84",
+      "upstream": null
+    },
+    "src/capability.mjs": {
+      "output": "bf958ea3dec66afc9dae6bebeed9b8773ed75291",
+      "upstream": null
+    },
+    "src/contracts.mjs": {
+      "output": "69a4e8d402630c185ff52440499291c64b62bde5",
+      "upstream": null
+    },
+    "src/control.mjs": {
+      "output": "bbdeee58504c9cc2cc094290cf633009ab429837",
+      "upstream": null
+    },
+    "src/engine.mjs": {
+      "output": "f7240f399f856912579e0a4d673de1f8ecb80049",
+      "upstream": null
+    },
+    "src/evals.mjs": {
+      "output": "8d76dc0758e4e7668cae293abca0bf87b24781a2",
+      "upstream": null
+    },
+    "src/events.mjs": {
+      "output": "1b85d03fd86e12e4c4ec0db893de3d031dbfcad2",
+      "upstream": null
+    },
+    "src/flow.mjs": {
+      "output": "a3e545a77360343af3c2e9d0fe9031970f967b29",
+      "upstream": null
+    },
+    "src/graph.mjs": {
+      "output": "bbfab81e102bf9d7b2d8902c115da31a59681ae0",
+      "upstream": null
+    },
+    "src/index.mjs": {
+      "output": "99b23764f651b79403a3952818ef47cf79f1f4f6",
+      "upstream": null
+    },
+    "src/journal.mjs": {
+      "output": "576d79683d35c2f8e63179965d8394711a9ea1d8",
+      "upstream": null
+    },
+    "src/mcp.mjs": {
+      "output": "25a4a26722fb3af729443783d05d128d511a41cd",
+      "upstream": null
+    },
+    "src/model.mjs": {
+      "output": "e6e93669c8c4a3223634b49e5fc7c991eaa02f31",
+      "upstream": null
+    },
+    "src/plan.mjs": {
+      "output": "e4a63b8b5f511d24fe8735c66edfa2a156413ff6",
+      "upstream": null
+    },
+    "src/queue.mjs": {
+      "output": "04a27b7fd8216da49ea57c34b61328bec2106631",
+      "upstream": null
+    },
+    "src/sandbox.mjs": {
+      "output": "d66504951867991417a8f213f2e65ac1b0588d6f",
+      "upstream": null
+    },
+    "src/store.mjs": {
+      "output": "a0423183b8b2e51fd25fc32723105077af332995",
+      "upstream": null
+    },
+    "src/sync.mjs": {
+      "output": "fa5f196bef6ca84bcac0566218860c2935cdeee6",
+      "upstream": null
+    },
+    "src/triggers.mjs": {
+      "output": "047202008220f146df6b6e5a7938756580a84fd0",
+      "upstream": null
+    },
+    "src/ui.mjs": {
+      "output": "032c7c7166cb616266df9e50db0a7707da4d4eb2",
+      "upstream": null
+    },
+    "tests/agent.test.mjs": {
+      "output": "3552c8875b5dcc0ceee9f8d1857ca1ab698fad31",
+      "upstream": null
+    },
+    "tests/application.test.mjs": {
+      "output": "54e148a1c0f8679c1b3249a5a2d936ce1cf3ef14",
+      "upstream": null
+    },
+    "tests/artifacts.test.mjs": {
+      "output": "50381f2f345f735650149ed6741d0730d5803086",
+      "upstream": null
+    },
+    "tests/branch.test.mjs": {
+      "output": "2b12c0904d828f05ccfc03b5c62a64512c8abe62",
+      "upstream": null
+    },
+    "tests/build.test.mjs": {
+      "output": "603ab16cdd78f7da7fdb587f2ad9a3b7a3137261",
+      "upstream": null
+    },
+    "tests/cache.test.mjs": {
+      "output": "9ae468f2b27c00d579b9fb478c5692dd8f51b773",
+      "upstream": null
+    },
+    "tests/canonical.test.mjs": {
+      "output": "0ff00cf71417d6fd4ca22c769336cd739467aec9",
+      "upstream": null
+    },
+    "tests/capability.test.mjs": {
+      "output": "ca0425fd0ee9ed81dec3b1a64557b5e013d8f262",
+      "upstream": null
+    },
+    "tests/contracts.test.mjs": {
+      "output": "235c9dcede93c0539b24d0b515fe3fe5cd4fc3ee",
+      "upstream": null
+    },
+    "tests/control.test.mjs": {
+      "output": "4c7ec87d655c8fdaa76681a630bb9693c1ecf2ab",
+      "upstream": null
+    },
+    "tests/engine.test.mjs": {
+      "output": "36c3881e71e2fef200c0d9d5615fff88eff64a62",
+      "upstream": null
+    },
+    "tests/evals.test.mjs": {
+      "output": "d0dc7da4449e1166851869bfafd4c243701ab719",
+      "upstream": null
+    },
+    "tests/events.test.mjs": {
+      "output": "0cc067a4030d943b703ac21aca810637bf64eda6",
+      "upstream": null
+    },
+    "tests/flow.test.mjs": {
+      "output": "f0e222b63f69f23d3baab082e204c3baf1dfae9f",
+      "upstream": null
+    },
+    "tests/graph.test.mjs": {
+      "output": "5250865d4ef6ffed99d04ebdad66bd767e924c77",
+      "upstream": null
+    },
+    "tests/integration.test.mjs": {
+      "output": "9a267a46d2c090f085872149116ee40e63ef2f51",
+      "upstream": null
+    },
+    "tests/journal.test.mjs": {
+      "output": "3a5db7fa02fe24d8de92de9f892b2f5f8c65eae5",
+      "upstream": null
+    },
+    "tests/mcp.test.mjs": {
+      "output": "46e8b1d51abd3463cefdcf89b6009ab42f117911",
+      "upstream": null
+    },
+    "tests/model.test.mjs": {
+      "output": "7d256f26e1bafadca06add4c9d8f5e86d73aedcc",
+      "upstream": null
+    },
+    "tests/plan.test.mjs": {
+      "output": "75cd934f81bde132f517117fd6f4ba1a673d33c5",
+      "upstream": null
+    },
+    "tests/queue.test.mjs": {
+      "output": "bde4e633e76c8f399e8851cf269135ec65240966",
+      "upstream": null
+    },
+    "tests/sandbox.test.mjs": {
+      "output": "203352a3657c2538af393b5fe656cc860d28fd87",
+      "upstream": null
+    },
+    "tests/store.test.mjs": {
+      "output": "115b8185be930dbeea02e3b4b822c678100ff198",
+      "upstream": null
+    },
+    "tests/sync.test.mjs": {
+      "output": "78096dd98f3934a4598400e565cd4fc017f44d93",
+      "upstream": null
+    },
+    "tests/triggers.test.mjs": {
+      "output": "c054c352246b3d9c0972187fab73455291bdb00b",
+      "upstream": null
+    },
+    "tests/ui.test.mjs": {
+      "output": "8caba7f0202f013fd5f05b5930fe7889de59434c",
+      "upstream": null
+    }
+  },
+  "repeat": {
+    "identical": 52,
+    "total": 52,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "equal": true,
+    "passed": true
+  },
+  "behavior": {
+    "passed": true,
+    "first": {
+      "compile": true,
+      "acceptance": true,
+      "unit": 27
+    },
+    "second": {
+      "compile": true,
+      "acceptance": true,
+      "unit": 27
+    }
+  },
+  "sourceParity": false,
+  "missingPathsSha256": "947ac0f4b3a15eaeaa473d0e613fba96d6db9b7ff12edd06b60d025d8528e74a"
+}

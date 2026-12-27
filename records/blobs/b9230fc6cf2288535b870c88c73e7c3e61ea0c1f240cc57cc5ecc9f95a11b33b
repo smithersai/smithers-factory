@@ -1,0 +1,15 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/plan.mjs"
+test("conflicting files and missing inputs", async (t) => {
+  let p = create(),
+    a = { id: "a", writes: ["f"] },
+    b = { id: "b", writes: ["g"] }
+  assert.deepEqual(p.inspect(p.compile({ nodes: [a, b] })), [["a", "b"]])
+  assert.deepEqual(p.inspect(p.compile({ nodes: [a, { ...b, reads: ["f"] }] })), [["a"], ["b"]])
+  for (let node of [
+    { ...b, writes: ["f"] },
+    { ...b, reads: ["missing"] },
+  ])
+    assert.throws(() => p.compile({ nodes: [a, node] }))
+})

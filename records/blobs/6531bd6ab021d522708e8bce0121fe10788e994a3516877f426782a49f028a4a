@@ -1,0 +1,20 @@
+import { digest } from "./contracts.mjs"
+export function create({} = {}) {
+  return {
+    plan({ targets, files, previous = {} }) {
+      const keys = Object.freeze(
+        Object.fromEntries(
+          Object.entries(targets).map(([name, inputs]) => [
+            name,
+            digest([name, inputs.map((file) => [file, files[file]])]),
+          ]),
+        ),
+      )
+      return { keys, dirty: Object.keys(keys).filter((k) => keys[k] !== previous[k]) }
+    },
+    verify({ expected, actual }) {
+      if (digest(expected) !== digest(actual)) throw Error("Stale inputs")
+      return true
+    },
+  }
+}

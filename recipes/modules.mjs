@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 import spec from './capabilities.json' with { type: 'json' }
 
 export const profiles = {
+  'repository-replay': { upstream: 'smithersai/smithers', product: 'repository' },
   default: { upstream: 'smithersai/smithers' },
   serial: { upstream: 'smithersai/smithers' },
   repository: { upstream: 'smithersai/smithers', generate, verify }

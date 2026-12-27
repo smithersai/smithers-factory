@@ -1,0 +1,13 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/capability.mjs"
+test("workspace authority and external receipt uniqueness", async (t) => {
+  let c = create({ grants: [{ workspace: "a", action: "post" }] })
+  let x = { workspace: "a", action: "post" }
+  assert.throws(() => c.authorize({ ...x, workspace: "b" }))
+  assert.throws(() => c.authorize({ ...x, action: "read" }))
+  assert.equal(c.authorize(x), "irreversible")
+  let r = { id: "k", ...x }
+  for (let receipts of [[], [r, r]]) assert.throws(() => c.verifyReceipt({ ...r, receipts }))
+  assert.deepEqual(c.verifyReceipt({ ...r, receipts: [r] }), r)
+})

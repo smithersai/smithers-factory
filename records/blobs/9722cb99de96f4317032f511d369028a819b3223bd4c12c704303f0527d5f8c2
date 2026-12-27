@@ -1,0 +1,25 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/sandbox.mjs"
+test("explicit isolated provider and lifetime", async (t) => {
+  let freed = 0,
+    s = create({
+      provider: {
+        acquire: async ({ mounts }) => ({
+          write: () => {
+            if (mounts[0].readonly) throw Error("read only")
+          },
+        }),
+        release: () => freed++,
+      },
+    })
+  await assert.rejects(create().acquire({}))
+  let req = { mounts: [{ path: "in", readonly: true }], timeout: 5000 }
+  let h = await s.acquire(req)
+  assert.throws(() => h.write())
+  await s.release({ handle: h })
+  await s.release({ handle: h })
+  assert.equal(freed, 1)
+  await assert.rejects(s.acquire({ ...req, signal: AbortSignal.abort() }))
+  await assert.rejects(s.acquire({ ...req, timeout: 0 }))
+})

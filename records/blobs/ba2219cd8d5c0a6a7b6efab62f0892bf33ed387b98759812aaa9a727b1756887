@@ -1,0 +1,17 @@
+import { createHash } from "node:crypto"
+import { digest } from "./contracts.mjs"
+export function create({ blobs = new Map() } = {}) {
+  const hash = (bytes) => createHash("sha256").update(bytes).digest("hex")
+  return {
+    put({ path, bytes }) {
+      const id = hash(bytes)
+      blobs.set(id, Buffer.from(bytes))
+      return Object.freeze({ path, hash: id, signature: digest([path, id]) })
+    },
+    get({ hash: id, path, signature }) {
+      const bytes = blobs.get(id)
+      if (!bytes || hash(bytes) !== id || signature !== digest([path, id])) throw Error("Corrupt artifact")
+      return Buffer.from(bytes)
+    },
+  }
+}

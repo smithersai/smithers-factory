@@ -22,7 +22,7 @@ Each command after the tests builds in a fresh workspace, runs Smithers CI and p
 | --- | ---: | --- |
 | [Default](products/default.json) | 13 | Recorded and runnable offline |
 | [serial](products/serial.json) | 13 | Changes three actions and shares ten |
-| [smithers architecture](products/repository.json) | 79 | 25 independent test requests ready, 25 implementations to author |
+| [smithers architecture](products/repository.json) | 79 | Reviewed local modules, 79 reusable actions |
 
 The output is an educational single-writer runtime for local pure JSON tasks. The factory itself runs on actual Smithers. The generated example does not implement distributed scheduling, durable agents, contracts for external effects or the Smithers platform.
 
@@ -37,11 +37,12 @@ After compiling, run `node tools/explorer.mjs` to regenerate the comparison loca
 [Browse the source-linked modules](docs/architecture.md) and edit the [Markdown prompts](prompts). Inspect the work before dispatching any author.
 
 ```sh
-node factory.mjs build --product products/repository.json --interfaces
-node factory.mjs plan --product products/repository.json --packets .vibe/requests
+node factory.mjs start --product products/repository.json
+node tools/interfaces.mjs .vibe/interfaces
+node factory.mjs plan --records .vibe/interfaces --product products/repository.json --packets .vibe/requests
 ```
 
-The first command replays the tested interface in isolation. The second exports ready requests without invoking a model. Follow [the author guide](docs/author.md) to supply answers and record them. An unfinished build fails CI. No repository-wide parity is claimed.
+The start command materializes the reviewed modules, compiles the output, runs every module test and the independent acceptance gate, then executes the local demo. To replace the feature answers, the last two commands prepare a fresh contract-only baseline and export test requests without dispatching a model. Keep passing `--records .vibe/interfaces` through planning and recording. See the [author guide](docs/author.md) for the packet loop. An unfinished build fails CI.
 
 [Smithers graph](Factory.vibe) · [Acceptance checks](checks/accept.mjs) · [Provenance](NOTICE.md)
 
@@ -56,6 +57,7 @@ git -C ../smithers fetch origin main
 node tools/prove.mjs default ../smithers
 node tools/prove.mjs serial ../smithers
 node tools/prove.mjs repository ../smithers
+node tools/prove.mjs repository-replay ../smithers
 ```
 
 | Profile | Scope | Exact source paths | Behavior on both runs |
@@ -63,12 +65,13 @@ node tools/prove.mjs repository ../smithers
 | [default](docs/regeneration/default.json) | recorded-example | 0 / 15,944 | Passed |
 | [serial](docs/regeneration/serial.json) | recorded-example | 0 / 15,944 | Passed |
 | [repository](docs/regeneration/repository.json) | module | 8 / 15,944 | Passed |
+| [repository-replay](docs/regeneration/repository-replay.json) | recorded-architecture | 0 / 15,944 | Passed |
 
-Each run writes two clean workspaces under `.vibe`. The module generator reads local rules and templates only. The recorded examples reuse the eight source and test files from their verified actions. Both paths run behavior checks before inspecting the upstream Git tree. No upstream files are copied or executed. Compiler products are listed separately.
+Each run writes two clean workspaces under `.vibe`. The module generator reads local rules and templates only. The recorded examples reuse the eight source and test files from their verified actions. The architecture replays validate the broader record sets independently. All paths run behavior checks before inspecting the upstream Git tree. No upstream files are copied or executed. Compiler products are listed separately.
 
 Open `comparison.json` beside the printed summary for every path. Generated, reused and copied describe origin. Identical, divergent, additional and missing compare paths and Git blobs with the fetched revision. The compact summaries retain the missing count and SHA-256 of the sorted JSON path list. Tests check the published blob IDs offline. To refresh a summary, review the full comparison before replacing its file under `docs/regeneration`.
 
-Exit 1 signals a failed check or unstable build. Exit 2 signals upstream drift in an emitted module, or any source difference when `REQUIRE_SOURCE_PARITY=1` is set. These module proofs cover selected files of the wider architecture. They do not establish equivalence for an entire repository or fill the independent authoring requests.
+Exit 1 signals a failed check or unstable build. Exit 2 signals upstream drift in an emitted module, or any source difference when `REQUIRE_SOURCE_PARITY=1` is set. These module proofs cover selected files of the wider architecture. The recorded architecture modules use their own public contracts. Their replay is separate from exact upstream regeneration.
 
 ## Check regeneration against upstream
 

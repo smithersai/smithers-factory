@@ -1,0 +1,15 @@
+export function create({} = {}) {
+  const entries = []
+  return {
+    enqueue({ id, head }) {
+      if (!id || !head || entries.some((e) => e.id === id)) throw Error("Invalid entry")
+      return entries.push({ id, head })
+    },
+    validate({ id, head, approved }) {
+      const item = entries[0]
+      if (!item || item.id !== id || item.head !== head || approved !== head)
+        throw Error("Stale approval or out of order")
+      return Object.freeze(entries.shift())
+    },
+  }
+}

@@ -1,0 +1,30 @@
+export function validate(tasks) {
+  const byId = new Map(),
+    visiting = new Set(),
+    order = [],
+    done = new Set()
+  for (const task of tasks) {
+    if (
+      typeof task.id !== "string" ||
+      !task.id ||
+      byId.has(task.id) ||
+      !Array.isArray(task.deps) ||
+      task.deps.length !== new Set(task.deps).size
+    )
+      throw Error("Invalid or duplicate task")
+    byId.set(task.id, task)
+  }
+  function visit(id) {
+    if (done.has(id)) return
+    if (visiting.has(id)) throw Error("Cycle at " + id)
+    let task = byId.get(id)
+    if (!task) throw Error("Missing dependency " + id)
+    visiting.add(id)
+    task.deps.forEach(visit)
+    visiting.delete(id)
+    order.push(task)
+    done.add(id)
+  }
+  tasks.forEach((t) => visit(t.id))
+  return order
+}

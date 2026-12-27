@@ -1,0 +1,12 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { validate } from "../src/graph.mjs"
+test("stable ordering and refusal before work", async (t) => {
+  let a = { id: "a", deps: [] },
+    b = { id: "b", deps: ["a"] },
+    c = { id: "c", deps: ["a"] },
+    d = { id: "d", deps: ["b", "c"] }
+  assert.deepEqual(validate([d, b, c, a]), [a, b, c, d])
+  for (let bad of [[a, a], [b], [a, { ...b, deps: ["a", "a"] }], [b, { ...a, deps: ["b"] }]])
+    assert.throws(() => validate(bad))
+})

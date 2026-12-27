@@ -1,0 +1,10 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/ui.mjs"
+test("focus, expanded view, detail escaping and restore", async (t) => {
+  let ui = create(),
+    r = ui.render({ rows: ["a", "<script>"], key: "ArrowDown", expanded: true })
+  assert.equal(r.focus, 1)
+  assert(!r.html.includes("<script>"))
+  assert.deepEqual(ui.restore({ saved: JSON.stringify(r) }), r)
+})

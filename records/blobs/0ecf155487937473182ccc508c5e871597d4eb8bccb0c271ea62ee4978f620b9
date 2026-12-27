@@ -1,0 +1,15 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/build.mjs"
+test("leaf and shared file invalidation", async (t) => {
+  let b = create(),
+    targets = { a: ["x", "common"], b: ["y", "common"] },
+    files = { x: 1, y: 2, common: 0 }
+  let a = b.plan({ targets, files })
+  assert(Object.isFrozen(a.keys))
+  assert.deepEqual(b.plan({ targets, files: { ...files, x: 2 }, previous: a.keys }).dirty, ["a"])
+  let next = b.plan({ targets, files: { ...files, common: 1 }, previous: a.keys })
+  assert.deepEqual(next.dirty, ["a", "b"])
+  assert.throws(() => b.verify({ expected: next.keys, actual: a.keys }))
+  assert(b.verify({ expected: a.keys, actual: a.keys }))
+})

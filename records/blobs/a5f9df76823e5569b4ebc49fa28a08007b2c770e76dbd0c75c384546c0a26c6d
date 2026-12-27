@@ -1,0 +1,7 @@
+# Sandbox
+
+Model isolated execution with explicit mounts, resource limits and lifecycle. Deny unsupported providers.
+
+[Upstream responsibility](https://github.com/smithersai/smithers/tree/2687a4663539d6f7d09d87c3de0967fe33e05e9a/packages/smithers/flows/sandbox)
+
+Export create(dependencies) returning methods acquire, release. Each takes one input object and optional context. Use the shared contracts module for wiring.

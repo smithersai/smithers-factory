@@ -1,0 +1,17 @@
+import { digest } from "./contracts.mjs"
+export function create({ entries = new Map() } = {}) {
+  return {
+    lookup({ key }) {
+      const e = entries.get(digest(key))
+      if (!e) return
+      if (e.signature !== digest([key, e.value])) throw Error("Cache corruption")
+      return structuredClone(e.value)
+    },
+    insert({ key, value }) {
+      const id = digest(key)
+      if (entries.has(id)) throw Error("Key occupied")
+      entries.set(id, { value: structuredClone(value), signature: digest([key, value]) })
+      return id
+    },
+  }
+}

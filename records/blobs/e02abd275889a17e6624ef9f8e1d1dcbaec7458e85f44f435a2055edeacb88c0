@@ -1,0 +1,7 @@
+# Events
+
+Append ordered run events and derive status and trace views by replaying a cursor.
+
+[Upstream responsibility](https://github.com/smithersai/smithers/tree/2687a4663539d6f7d09d87c3de0967fe33e05e9a/packages/smithers/flows/journal)
+
+Export create(dependencies) returning methods append, read. Each takes one input object and optional context. Use the shared contracts module for wiring.

@@ -1,0 +1,13 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/application.mjs"
+test("workspace-specific drafts and cancellation at close", async (t) => {
+  let drafts = new Map(),
+    cancelled = []
+  let a = create({ drafts, cancel: (id) => cancelled.push(id) })
+  a.open({ workspace: "a" })
+  a.close({ workspace: "a", draft: "note", run: 2 })
+  assert.equal(a.open({ workspace: "b" }).draft, "")
+  assert.equal(create({ drafts }).open({ workspace: "a" }).draft, "note")
+  assert.deepEqual(cancelled, [2])
+})

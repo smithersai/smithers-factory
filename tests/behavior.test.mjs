@@ -1,3 +1,4 @@
+import { interfacesOnly } from "../tools/interfaces.mjs"
 import { after, before, describe, test } from "node:test"
 import assert from "node:assert/strict"
 import { execFile } from "node:child_process"
@@ -109,7 +110,8 @@ test("a saved answer unlocks the CLI implementation packet and preserves its exa
 
 test("the repository CLI exports test requests that share the recorded contract", async (t) => {
   const root = planningWorkspace(t)
-  await plan(root, "--product", "products/repository.json", "--packets", "requests")
+  interfacesOnly(join(root, "interfaces"))
+  await plan(root, "--records", "interfaces", "--product", "products/repository.json", "--packets", "requests")
   const requests = join(root, "requests")
   const names = readdirSync(requests)
   assert.equal(names.length, 25)

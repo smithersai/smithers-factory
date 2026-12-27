@@ -1,0 +1,14 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/events.mjs"
+test("contiguous journal and cursor replay", async (t) => {
+  let log = [],
+    e = create({ log })
+  e.append({ seq: 1, text: "a" })
+  e.append({ seq: 1, text: "a" })
+  assert.throws(() => e.append({ seq: 1, text: "b" }))
+  assert.throws(() => e.append({ seq: 3 }))
+  e.append({ seq: 2, text: "b" })
+  assert.deepEqual(create({ log }).read({ after: 1 }), [{ seq: 2, text: "b" }])
+  assert.equal(log.length, 2)
+})

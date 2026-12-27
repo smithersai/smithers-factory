@@ -1,0 +1,40 @@
+import { digest } from "./contracts.mjs"
+export function create({ state = new Map(), jobs = 1 } = {}) {
+  if (!Number.isSafeInteger(jobs) || jobs < 1) throw Error("Invalid concurrency")
+  const cancelled = new Set(),
+    active = new Set()
+  async function execute({ id, tasks, signal }) {
+    if (!id || active.has(id)) throw Error("Missing or active run")
+    const shape = digest(tasks.map(({ id, version = "", deps = [] }) => [id, version, deps]))
+    let run = state.get(id) ?? { shape, values: {} }
+    if (run.shape !== shape || new Set(tasks.map((t) => t.id)).size !== tasks.length)
+      throw Error("Run identity changed")
+    state.set(id, run)
+    active.add(id)
+    try {
+      while (true) {
+        if (cancelled.has(id) || signal?.aborted) throw Error("Cancelled")
+        const todo = tasks.filter((t) => !Object.hasOwn(run.values, t.id))
+        if (!todo.length) return structuredClone(run.values)
+        const ready = todo
+          .filter((t) => (t.deps ?? []).every((d) => Object.hasOwn(run.values, d)))
+          .slice(0, jobs)
+        if (!ready.length) throw Error("Unresolved dependencies")
+        const settled = await Promise.allSettled(
+          ready.map(async (t) => {
+            if (t.external) throw Error("External task not permitted")
+            const result = await t.run(structuredClone(run.values))
+            digest(result)
+            run.values = { ...run.values, [t.id]: structuredClone(result) }
+            state.set(id, run)
+          }),
+        )
+        const failure = settled.find((s) => s.status === "rejected")
+        if (failure) throw failure.reason
+      }
+    } finally {
+      active.delete(id)
+    }
+  }
+  return { execute, resume: execute, cancel: ({ id }) => cancelled.add(id) }
+}

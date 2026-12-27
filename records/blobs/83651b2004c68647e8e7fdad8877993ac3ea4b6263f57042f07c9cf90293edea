@@ -1,0 +1,13 @@
+export function create({ drafts = new Map(), cancel } = {}) {
+  return {
+    open({ workspace }) {
+      if (!workspace) throw Error("Missing workspace")
+      return { workspace, draft: drafts.get(workspace) ?? "" }
+    },
+    close({ workspace, draft, run }) {
+      if (!workspace) throw Error("Missing workspace")
+      drafts.set(workspace, draft)
+      if (run !== undefined) return cancel(run)
+    },
+  }
+}

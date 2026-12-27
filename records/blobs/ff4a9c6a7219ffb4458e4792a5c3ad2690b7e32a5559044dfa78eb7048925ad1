@@ -1,0 +1,14 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/cache.mjs"
+test("poisoning, concurrent collisions and scoped dependency keys", async (t) => {
+  let entries = new Map(),
+    c = create({ entries }),
+    key = { model: "m", inputs: { leaf: 1 } },
+    put = (value) => Promise.resolve().then(() => c.insert({ key, value }))
+  assert.equal((await Promise.allSettled([put(5), put(6)])).filter((r) => r.status === "fulfilled").length, 1)
+  assert.equal(c.lookup({ key }), 5)
+  assert.equal(c.lookup({ key: { ...key, inputs: { leaf: 2 } } }), undefined)
+  entries.values().next().value.value = 8
+  assert.throws(() => c.lookup({ key }))
+})

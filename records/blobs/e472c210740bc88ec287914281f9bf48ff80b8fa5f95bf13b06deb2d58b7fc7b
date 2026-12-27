@@ -1,0 +1,17 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/sync.mjs"
+test("converge independently of arrival and keep private data local", async (t) => {
+  let a = { id: "1", version: 1, source: "a" },
+    b = { ...a, source: "b" }
+  for (let changes of [
+    [a, b],
+    [b, a],
+  ]) {
+    let s = create()
+    s.push({ changes: [...changes, { id: "private", private: true }] })
+    let r = s.pull({ after: 0 })
+    assert.deepEqual(r.items, [b])
+    assert.deepEqual(s.pull({ after: r.cursor }).items, [])
+  }
+})

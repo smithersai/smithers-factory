@@ -1,0 +1,13 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { open } from "../src/journal.mjs"
+import { mkdtempSync, writeFileSync, readdirSync } from "node:fs"
+test("reopen and detect corrupt evidence", async (t) => {
+  let path = mkdtempSync("case-")
+  let s = open(path)
+  s.write("a", { ok: 1 })
+  assert.deepEqual(open(path).read("a"), { ok: 1 })
+  assert.equal(s.read("b"), undefined)
+  writeFileSync(path + "/" + readdirSync(path)[0], "{}")
+  assert.throws(() => s.read("a"))
+})

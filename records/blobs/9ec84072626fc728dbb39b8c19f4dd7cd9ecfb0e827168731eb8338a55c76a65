@@ -1,0 +1,7 @@
+# Evals
+
+Score actual execution artifacts against independent checks, budgets and comparison baselines.
+
+[Upstream responsibility](https://github.com/smithersai/smithers/tree/2687a4663539d6f7d09d87c3de0967fe33e05e9a/packages/smithers/evals)
+
+Export create(dependencies) returning methods evaluate, compare. Each takes one input object and optional context. Use the shared contracts module for wiring.

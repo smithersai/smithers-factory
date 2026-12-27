@@ -1,0 +1,25 @@
+export function create({ seen = new Map(), now = Date.now } = {}) {
+  const registry = new Map()
+  return {
+    register({ topic, launch }) {
+      registry.set(topic, launch)
+    },
+    async dispatch(event) {
+      const { id, topic, expires } = event
+      if (!id || !registry.has(topic) || !Number.isFinite(expires) || expires <= now())
+        throw Error("Invalid or expired event")
+      const key = JSON.stringify([topic, id])
+      if (!seen.has(key)) {
+        const pending = Promise.resolve().then(() => registry.get(topic)(event))
+        seen.set(key, pending)
+        try {
+          seen.set(key, await pending)
+        } catch (e) {
+          seen.delete(key)
+          throw e
+        }
+      }
+      return seen.get(key)
+    },
+  }
+}

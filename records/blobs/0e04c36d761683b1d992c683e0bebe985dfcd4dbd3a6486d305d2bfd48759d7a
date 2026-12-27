@@ -1,0 +1,22 @@
+import { digest } from "./contracts.mjs"
+export function create({ tools = {} } = {}) {
+  const sessions = new WeakMap()
+  return {
+    start({ limit }) {
+      if (!Number.isSafeInteger(limit) || limit <= 0) throw Error("Missing turn limit")
+      const run = { log: [] }
+      sessions.set(run, limit)
+      return run
+    },
+    async step({ run, tool, input, replay }) {
+      if (!Object.hasOwn(tools, tool) || !sessions.get(run)) throw Error("Denied tool or exhausted turns")
+      const identity = digest([tool, input])
+      if (replay && (replay.identity !== identity || replay.hash !== digest([identity, replay.output])))
+        throw Error("Replay mismatch")
+      sessions.set(run, sessions.get(run) - 1)
+      const output = replay ? structuredClone(replay.output) : await tools[tool](input)
+      run.log.push({ identity, output: structuredClone(output), hash: digest([identity, output]) })
+      return output
+    },
+  }
+}

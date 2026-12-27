@@ -1,0 +1,10 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/mcp.mjs"
+test("diagnostics only, no sensitive projection", async (t) => {
+  let m = create({ inspect: () => [{ id: "fail", deps: ["a"], token: "private" }] })
+  assert.deepEqual(m.tools(), ["inspect"])
+  assert.deepEqual(m.invoke({ server: "local", tool: "inspect" }), [{ id: "fail", deps: ["a"] }])
+  assert.throws(() => m.invoke({ server: "other", tool: "inspect" }))
+  assert.throws(() => m.invoke({ server: "local", tool: "cancel" }))
+})

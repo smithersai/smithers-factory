@@ -1,0 +1,16 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/evals.mjs"
+test("inconclusive and stale evaluations cannot pass", async (t) => {
+  let e = create(),
+    q = { artifact: "a", build: true, checks: [() => true] }
+  let r = await e.evaluate(q)
+  assert.equal(r.status, "pass")
+  for (let x of [
+    { ...q, build: false },
+    { ...q, checks: [] },
+  ])
+    assert.notEqual((await e.evaluate(x)).status, "pass")
+  assert.throws(() => e.compare({ artifact: "b", results: [r], expected: 1 }))
+  assert.throws(() => e.compare({ artifact: "a", results: [r], expected: 2 }))
+})

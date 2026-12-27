@@ -1,0 +1,27 @@
+export function create({ grants = [] } = {}) {
+  const allowed = structuredClone(grants)
+  function authorize({ workspace, action, resource }) {
+    const grant = allowed.find(
+      (g) => g.workspace === workspace && g.action === action && g.resource === resource,
+    )
+    if (!workspace || !action || !grant) throw Error("Missing grant")
+    if (["read", "fs:read", "net:get", "jj:status"].includes(action)) return "sealed"
+    if (["jj:snapshot", "jj:restore"].includes(action)) return "compensable"
+    return "irreversible"
+  }
+  return {
+    authorize,
+    verifyReceipt({ id, receipts, ...request }) {
+      authorize(request)
+      const match = receipts.filter(
+        (r) =>
+          r.id === id &&
+          r.action === request.action &&
+          r.workspace === request.workspace &&
+          r.resource === request.resource,
+      )
+      if (!id || match.length !== 1) throw Error("Missing or ambiguous receipt")
+      return structuredClone(match[0])
+    },
+  }
+}

@@ -1,0 +1,14 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/agent.mjs"
+test("replay and enforce a finite tool list", async (t) => {
+  let a = create({ tools: { echo: (x) => x } }),
+    run = a.start({ limit: 1 })
+  await assert.rejects(a.step({ run, tool: "bad" }))
+  assert.equal(await a.step({ run, tool: "echo", input: "yes" }), "yes")
+  await assert.rejects(a.step({ run, tool: "echo" }))
+  assert.equal(
+    await a.step({ run: a.start({ limit: 1 }), tool: "echo", input: "yes", replay: run.log[0] }),
+    "yes",
+  )
+})

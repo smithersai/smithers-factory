@@ -1,0 +1,38 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/store.mjs"
+test("atomic writes and restart after migration fault", async (t) => {
+  for (let path of [undefined, "./store.json"]) {
+    let s = create({ path })
+    await Promise.all(
+      [1, 2].map(() =>
+        s.transaction({
+          apply: async (x) => {
+            x.n = (x.n ?? 0) + 1
+          },
+        }),
+      ),
+    )
+    await assert.rejects(
+      s.migrate({
+        version: 1,
+        apply: (x) => {
+          x.n = 9
+          throw Error("fault")
+        },
+      }),
+    )
+    if (path) s = create({ path })
+    assert.equal(await s.migrate({ version: 1, apply: (x) => x.n++ }), true)
+    assert.equal(
+      await s.migrate({
+        version: 1,
+        apply: () => {
+          throw Error()
+        },
+      }),
+      false,
+    )
+    assert.equal(await s.transaction({ apply: (x) => x.n }), 3)
+  }
+})

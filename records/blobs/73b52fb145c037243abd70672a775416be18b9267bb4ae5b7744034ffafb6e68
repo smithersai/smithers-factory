@@ -1,0 +1,14 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/flow.mjs"
+test("guarded graph and dynamic fan-in", async (t) => {
+  let f = create(),
+    node = (id, deps = []) => ({ id, deps, run: (x, d) => x + Object.keys(d).length })
+  let flow = f.declare({
+    accept: Number.isFinite,
+    nodes: [node("a"), node("b", ["a"]), { ...node("c"), when: () => false }, node("d", ["a", "b", "c"])],
+  })
+  assert.deepEqual(await f.call({ flow, payload: 2 }), { a: 2, b: 3, d: 4 })
+  await assert.rejects(f.call({ flow, payload: "bad" }))
+  assert.throws(() => f.declare({ nodes: [node("a", ["a"])] }))
+})

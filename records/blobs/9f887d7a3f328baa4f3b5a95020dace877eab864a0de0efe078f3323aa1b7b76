@@ -1,0 +1,13 @@
+export function create({ inspect } = {}) {
+  return {
+    tools: () => ["inspect"],
+    invoke({ server, tool, after = 0 }) {
+      if (server !== "local" || tool !== "inspect") throw Error("Unauthorized")
+      return inspect({ after }).map(({ id, deps, status }) => ({
+        id,
+        ...(Array.isArray(deps) ? { deps: [...deps] } : {}),
+        ...(typeof status === "string" ? { status } : {}),
+      }))
+    },
+  }
+}

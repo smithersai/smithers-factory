@@ -1,0 +1,14 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/canonical.mjs"
+test("stable, versioned and lossless", async (t) => {
+  let c = create(),
+    a = { z: [1, "€"], a: null }
+  assert.equal(c.encode({ value: a }), '{"a":null,"z":[1,"€"]}')
+  assert.equal(c.identity({ value: a }), c.identity({ value: { a: null, z: [1, "€"] } }))
+  assert.notEqual(c.identity({ value: a }), c.identity({ value: a, version: 2 }))
+  let x = {}
+  x.x = x
+  for (let value of [x, undefined, Infinity, NaN, 1n, new Date(), [, 1]])
+    assert.throws(() => c.encode({ value }))
+})

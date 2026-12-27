@@ -1,0 +1,30 @@
+export function create({ validate } = {}) {
+  return {
+    declare({ accept = () => true, nodes }) {
+      const ordered = validate ? validate(nodes) : order(nodes)
+      return { accept, nodes: ordered }
+    },
+    async call({ flow, payload }) {
+      if (!flow.accept(payload)) throw Error("Payload rejected")
+      const out = new Map()
+      for (const n of flow.nodes) {
+        let deps = Object.fromEntries(n.deps.filter((k) => out.has(k)).map((k) => [k, out.get(k)]))
+        if (!n.when || n.when(payload, deps)) out.set(n.id, await n.run(payload, deps))
+      }
+      return Object.fromEntries(out)
+    },
+  }
+  function order(nodes) {
+    const pending = new Set(nodes),
+      seen = new Set(),
+      result = []
+    while (pending.size) {
+      const node = [...pending].find((n) => n.deps.every((d) => seen.has(d)))
+      if (!node || seen.has(node.id)) throw Error("Invalid flow")
+      seen.add(node.id)
+      pending.delete(node)
+      result.push(node)
+    }
+    return result
+  }
+}

@@ -1,0 +1,20 @@
+import { digest } from "./contracts.mjs"
+export function create({ log = [] } = {}) {
+  return {
+    append(event) {
+      const hash = digest(event),
+        { seq } = event
+      if (!Number.isSafeInteger(seq) || seq < 1 || seq > log.length + 1) throw Error("Invalid sequence")
+      if (seq <= log.length) {
+        if (hash !== digest(log[seq - 1])) throw Error("Conflicting delivery")
+        return false
+      }
+      log.push(structuredClone(event))
+      return true
+    },
+    read({ after = 0 } = {}) {
+      if (!Number.isSafeInteger(after) || after < 0) throw Error("Invalid cursor")
+      return structuredClone(log.slice(after))
+    },
+  }
+}

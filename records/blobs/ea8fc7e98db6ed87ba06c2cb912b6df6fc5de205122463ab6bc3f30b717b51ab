@@ -1,0 +1,3 @@
+export function create({ read, cancel } = {}) {
+  return { inspect: (input) => read(input), cancel: (input) => cancel(input) }
+}

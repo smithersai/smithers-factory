@@ -1,0 +1,36 @@
+export function create({} = {}) {
+  return {
+    compile({ nodes, inputs = [] }) {
+      const owners = new Map(),
+        pending = new Map(),
+        done = new Set(),
+        levels = []
+      for (const n of nodes) {
+        if (!n.id || pending.has(n.id)) throw Error("Duplicate action")
+        pending.set(n.id, n)
+        for (const f of n.writes ?? []) {
+          if (owners.has(f)) throw Error("Conflicting writes")
+          owners.set(f, n.id)
+        }
+      }
+      while (pending.size) {
+        const ready = [...pending.values()]
+          .filter((n) =>
+            [
+              ...(n.deps ?? []),
+              ...(n.reads ?? []).filter((f) => !inputs.includes(f)).map((f) => owners.get(f)),
+            ].every((id) => done.has(id)),
+          )
+          .map((n) => n.id)
+        if (!ready.length) throw Error("Missing input or cycle")
+        levels.push(Object.freeze(ready))
+        for (const id of ready) {
+          pending.delete(id)
+          done.add(id)
+        }
+      }
+      return Object.freeze({ levels: Object.freeze(levels) })
+    },
+    inspect: ({ levels }) => structuredClone(levels),
+  }
+}

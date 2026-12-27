@@ -1,0 +1,7 @@
+# Cache
+
+Index reusable steps by semantic inputs, model, tools, file reads and output ownership.
+
+[Upstream responsibility](https://github.com/smithersai/smithers/tree/2687a4663539d6f7d09d87c3de0967fe33e05e9a/packages/smithers/flows/step-cache)
+
+Export create(dependencies) returning methods lookup, insert. Each takes one input object and optional context. Use the shared contracts module for wiring.

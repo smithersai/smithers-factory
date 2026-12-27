@@ -1,0 +1,22 @@
+export function create({} = {}) {
+  function render({ rows, key, expanded = false, focus = 0 }) {
+    const shift = key === "ArrowDown" ? 1 : key === "ArrowUp" ? -1 : 0
+    const index = Math.max(0, Math.min(rows.length - 1, focus + shift))
+    const escape = (x) => String(x).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    return {
+      rows,
+      focus: index,
+      expanded: Boolean(expanded),
+      html: rows
+        .map((row, i) => '<li aria-selected="' + (i === index) + '">' + escape(row) + "</li>")
+        .join(""),
+    }
+  }
+  return {
+    render,
+    restore({ saved }) {
+      const { rows, focus, expanded } = JSON.parse(saved)
+      return render({ rows, focus, expanded })
+    },
+  }
+}

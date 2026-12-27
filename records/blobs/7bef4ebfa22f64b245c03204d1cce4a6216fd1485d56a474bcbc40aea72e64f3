@@ -1,0 +1,23 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { execute, assemble } from "../src/index.mjs"
+test("diamond restart, rejection, control and diagnostics", async (t) => {
+  let n = 0
+  let tasks = [["a"], ["b", "a"], ["c", "a"], ["d", "b", "c"]].map(([id, ...deps]) => ({
+    id,
+    deps,
+    version: "1",
+    run: () => ++n,
+  }))
+  let path = "run-test"
+  assert.equal((await execute(tasks, path)).hits, 0)
+  assert.equal((await execute(tasks, path)).hits, 4)
+  tasks[1].version = "2"
+  assert.equal((await execute(tasks, path)).hits, 2)
+  await assert.rejects(execute([...tasks, { ...tasks[0], id: "bad", external: true }], path))
+  assert.equal(n, 6)
+  let client = assemble()
+  client.events.append({ seq: 1, id: "a", token: "private" })
+  assert.deepEqual(client.mcp.invoke({ server: "local", tool: "inspect" }), [{ id: "a" }])
+  assert.equal(client.capability.authorize instanceof Function, true)
+})

@@ -1,0 +1,23 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/engine.mjs"
+test("resume committed steps without duplicates and cancel before dispatch", async (t) => {
+  let state = new Map(),
+    calls = 0
+  let tasks = [
+    { id: "one", run: () => ++calls },
+    {
+      id: "two",
+      run: () => {
+        throw Error("crash")
+      },
+    },
+  ]
+  let e = create({ state })
+  await assert.rejects(e.execute({ id: "r", tasks }))
+  tasks[1].run = (d) => d.one + 2
+  assert.equal((await create({ state }).resume({ id: "r", tasks })).two, 3)
+  e.cancel({ id: "q" })
+  await assert.rejects(e.execute({ id: "q", tasks }))
+  assert.equal(calls, 1)
+})

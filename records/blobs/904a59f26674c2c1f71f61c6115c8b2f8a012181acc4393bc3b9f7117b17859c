@@ -1,0 +1,30 @@
+export function create({} = {}) {
+  let cursor = 0
+  const map = new Map()
+  return {
+    push({ changes }) {
+      for (const item of changes) {
+        if (item.private) continue
+        if (!item.id || !Number.isSafeInteger(item.version) || !item.source) throw Error("Invalid change")
+        const prev = map.get(item.id)?.item
+        if (
+          !prev ||
+          item.version > prev.version ||
+          (item.version === prev.version && item.source > prev.source)
+        )
+          map.set(item.id, { item: structuredClone(item), seq: ++cursor })
+      }
+      return cursor
+    },
+    pull({ after = 0 } = {}) {
+      return {
+        cursor,
+        items: [...map.keys()]
+          .sort()
+          .map((id) => map.get(id))
+          .filter((x) => x.seq > after)
+          .map((x) => structuredClone(x.item)),
+      }
+    },
+  }
+}

@@ -1,0 +1,13 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/branch.mjs"
+test("merge and invalidate descendants on rebase", async (t) => {
+  let b = create(),
+    left = b.fork({ files: { a: "1" } }),
+    right = b.fork({ files: { b: "2" } })
+  assert.deepEqual(b.merge({ left, right }).files, { a: "1", b: "2" })
+  assert.throws(() => b.merge({ left, right: { files: { a: "2" } } }))
+  let r = b.rebase({ changed: ["a"], deps: { b: ["a"], c: ["b"] }, receipts: ["k"] })
+  assert.deepEqual(r.invalid, ["a", "b", "c"])
+  assert.deepEqual(r.receipts, ["k"])
+})

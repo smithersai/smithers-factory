@@ -1,0 +1,16 @@
+export function create({} = {}) {
+  return {
+    fork: ({ files }) => ({ files: structuredClone(files) }),
+    merge({ left, right }) {
+      for (const [file, value] of Object.entries(left.files))
+        if (Object.hasOwn(right.files, file) && right.files[file] !== value) throw Error("Conflict " + file)
+      return { files: structuredClone({ ...left.files, ...right.files }) }
+    },
+    rebase({ changed, deps, receipts }) {
+      const invalid = new Set(changed)
+      for (const id of invalid)
+        for (const [child, parents] of Object.entries(deps)) if (parents.includes(id)) invalid.add(child)
+      return { invalid: [...invalid], receipts: structuredClone(receipts) }
+    },
+  }
+}

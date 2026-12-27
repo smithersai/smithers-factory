@@ -1,0 +1,45 @@
+import { readFileSync, writeFileSync, renameSync } from "node:fs"
+import { resolve } from "node:path"
+const locks = new Map()
+export function create({ path } = {}) {
+  let memory = { version: 0, values: {} }
+  function read() {
+    if (!path) return structuredClone(memory)
+    try {
+      return JSON.parse(readFileSync(path, "utf8"))
+    } catch (e) {
+      if (e.code === "ENOENT") return structuredClone(memory)
+      throw e
+    }
+  }
+  const key = path ? resolve(path) : Symbol()
+  function commit(fn) {
+    const next = (locks.get(key) ?? Promise.resolve()).then(async () => {
+      let draft = read()
+      const result = await fn(draft)
+      if (path) {
+        writeFileSync(path + ".tmp", JSON.stringify(draft), { mode: 0o600 })
+        renameSync(path + ".tmp", path)
+      } else memory = structuredClone(draft)
+      return result
+    })
+    const tail = next
+      .catch(() => {})
+      .finally(() => {
+        if (locks.get(key) === tail) locks.delete(key)
+      })
+    locks.set(key, tail)
+    return next
+  }
+  return {
+    transaction: ({ apply }) => commit((d) => apply(d.values)),
+    migrate: ({ version, apply }) =>
+      commit(async (d) => {
+        if (version <= d.version) return false
+        if (version !== d.version + 1) throw Error("Migration gap")
+        await apply(d.values)
+        d.version = version
+        return true
+      }),
+  }
+}

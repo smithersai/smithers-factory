@@ -1,0 +1,26 @@
+import { mkdirSync, renameSync, readFileSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import { digest } from "./contracts.mjs"
+export function open(path) {
+  mkdirSync(path, { recursive: true })
+  const file = (key) => join(path, digest(key) + ".json")
+  return {
+    read(key) {
+      let record
+      try {
+        record = JSON.parse(readFileSync(file(key), "utf8"))
+      } catch (e) {
+        if (e.code === "ENOENT") return
+        throw e
+      }
+      if (record.signature !== digest([key, record.value])) throw Error("Corrupt evidence")
+      return record.value
+    },
+    write(key, value) {
+      const dest = file(key),
+        temp = dest + ".tmp"
+      writeFileSync(temp, JSON.stringify({ signature: digest([key, value]), value }), { mode: 0o600 })
+      renameSync(temp, dest)
+    },
+  }
+}

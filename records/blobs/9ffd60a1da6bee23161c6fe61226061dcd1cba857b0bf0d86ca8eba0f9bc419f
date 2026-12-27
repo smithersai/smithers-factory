@@ -1,0 +1,16 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { create } from "../src/artifacts.mjs"
+test("bound path, integrity and deduplication", async (t) => {
+  let blobs = new Map(),
+    a = create({ blobs }),
+    r = a.put({ path: "x", bytes: Buffer.from("abc") })
+  let other = a.put({ path: "y", bytes: Buffer.from("abc") })
+  assert.equal(blobs.size, 1)
+  assert.equal(a.get(r).toString(), "abc")
+  assert.throws(() => a.get({ ...r, path: "y" }))
+  for (let corrupt of ["abc!", "xbc", "ab"]) {
+    blobs.set(r.hash, Buffer.from(corrupt))
+    assert.throws(() => a.get(other))
+  }
+})
