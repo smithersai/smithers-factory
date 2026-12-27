@@ -6,17 +6,23 @@ A local file-backed workflow runner with dependency scheduling, crash recovery a
 
 ## Run it
 
-Use Node 24 and Bun 1.4.5.
+Use Git, Node 26.15.1 and Bun 1.4.5 to match GitHub CI.
 
 ```sh
 bun install --frozen-lockfile --ignore-scripts
-bun run compile
-bun run test
+bun run verify
+```
+
+GitHub and Smithers both run `bun run verify`. After installation it works offline, compiles the factory, runs its tests and replays both recorded examples without an author. Expect `Verified` before each demo. To rerun either example after compilation, use the corresponding command below.
+
+```sh
 node factory.mjs start
 node factory.mjs start --product products/serial.json
 ```
 
-Each command after the tests builds in a fresh workspace, runs Smithers CI and prints a working example. Run the demo to see a diamond graph execute and then reuse four results. Change a task version whenever its implementation or external inputs change. The independent gate exercises a reverse-ordered 25-node graph, cache invalidation, cycle rejection and recovery after failure.
+Each generated test file must run at least one passing test. Failures, skips and TODOs fail the unit gate. If verification stops, inspect the first failing command and the run directory printed under `.vibe`. For a failed gate, read `ci-report.json` there, fix the cause and rerun the checks.
+
+Run the demo to see a diamond graph execute and then reuse four results. Change a task version whenever its implementation or external inputs change. The independent gate exercises a reverse-ordered 25-node graph, cache invalidation, cycle rejection and recovery after failure.
 
 | Profile | Actions | What is available |
 | --- | ---: | --- |
