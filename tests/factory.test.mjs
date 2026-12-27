@@ -1,4 +1,5 @@
 import { interfacesOnly } from "../tools/interfaces.mjs"
+import { snapshot, compare } from "../tools/reproduce.mjs"
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync, writeFileSync, cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs"
@@ -27,6 +28,59 @@ function scratch(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   return dir
 }
+test("snapshot skips source files beneath every excluded directory name", (t) => {
+  const dir = scratch(t)
+  writeFileSync(join(dir, "included.ts"), "export const included = true\n")
+  const expected = snapshot(dir)
+  for (const name of ["node_modules", ".git", "__pycache__", ".zig-cache", ".vibe"]) {
+    for (const parent of [dir, join(dir, "nested")]) {
+      const skipped = join(parent, name, "sources")
+      mkdirSync(skipped, { recursive: true })
+      writeFileSync(join(skipped, "ignored.ts"), "export const ignored = true\n")
+    }
+  }
+  const actual = snapshot(dir)
+  assert.deepEqual([...actual.keys()], ["included.ts"])
+  assert.deepEqual(actual, expected)
+})
+test("compare sorts missing, extra and changed paths independently of insertion order", () => {
+  const first = new Map([["b.ts", "x"], ["a.ts", "x"]])
+  assert.deepEqual(compare(first, new Map()), {
+    identical: 0,
+    total: 2,
+    missing: ["a.ts", "b.ts"],
+    extra: [],
+    changed: [],
+    equal: false,
+  })
+  const before = new Map([
+    ["missing-b.ts", "x"],
+    ["changed-b.ts", "x"],
+    ["same.ts", "x"],
+    ["missing-a.ts", "x"],
+    ["changed-a.ts", "x"],
+  ])
+  const after = new Map([
+    ["extra-b.ts", "x"],
+    ["changed-b.ts", "y"],
+    ["same.ts", "x"],
+    ["extra-a.ts", "x"],
+    ["changed-a.ts", "y"],
+  ])
+  const expected = {
+    identical: 1,
+    total: 5,
+    missing: ["missing-a.ts", "missing-b.ts"],
+    extra: ["extra-a.ts", "extra-b.ts"],
+    changed: ["changed-a.ts", "changed-b.ts"],
+    equal: false,
+  }
+  assert.deepEqual(compare(before, after), expected)
+  assert.deepEqual(
+    compare(new Map([...before].reverse()), new Map([...after].reverse())),
+    expected,
+  )
+})
 test("fresh verified replay and config-only invalidation", async (t) => {
   assert(currentBundle())
   const dir = scratch(t),
