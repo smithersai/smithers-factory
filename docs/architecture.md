@@ -40,3 +40,11 @@ Use `node factory.mjs plan --product products/repository.json`. The contract cov
 Run `node factory.mjs start --product products/repository.json` after compiling. In the printed run directory, the workspace contains public ESM files and a test per feature. Import `assemble` from `workspace/src/index.mjs` for the connected ports. [The cross-module test](../tests/architecture.test.mjs) takes a local build from plan to queued review.
 
 The local engine supports bounded work and restart from injected state. The file store serializes transactions within one process. The agent accepts explicit tools and replays a supplied record. The sandbox port requires a host-supplied provider. Tests use an isolated fixture and never launch commands or grant network access. The UI port renders escaped markup and restores selection. These are local primitives. They do not provide a sandbox implementation, a distributed store, production authorization, an MCP transport or a browser shell. Use the standalone [module proof](regeneration/repository.json) for byte comparison and the [architecture replay](regeneration/repository-replay.json) for the recorded modules.
+
+## Tested examples
+
+<!-- smithers:examples -->
+- The comparison uses the fetched upstream revision and rejects a different repository. [Test](../tests/reproduce.test.mjs#L32)
+- Editing only a generated test changes the comparison even when the implementation is identical. [Test](../tests/reproduce.test.mjs#L50)
+<!-- tests 6eebb8071ec5789b69d422037ab9f162ca464873bda9bf50a7cd9da790711c45 -->
+<!-- /smithers:examples -->
