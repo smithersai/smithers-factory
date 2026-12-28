@@ -50,6 +50,8 @@ node factory.mjs plan --records .vibe/interfaces --product products/repository.j
 
 The start command materializes the reviewed modules, compiles the output, runs every module test and the independent acceptance gate, then executes the local demo. To replace the feature answers, the last two commands prepare a fresh contract-only baseline and export test requests without dispatching a model. Keep passing `--records .vibe/interfaces` through planning and recording. See the [author guide](docs/author.md) for the packet loop. An unfinished build fails CI.
 
+Planning and replay require the same output paths and bytes as the original author receipt. If a repair changes the output, record it as a new generation in a fresh records directory. When appending to existing records, the factory checks the manifest version, format and entries before writing blobs. Re-recording a step key requires the same recipe and outputs.
+
 [Smithers graph](Factory.vibe) · [Acceptance checks](checks/accept.mjs) · [Provenance](NOTICE.md)
 
 ## Prove a real module from scratch

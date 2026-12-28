@@ -14,6 +14,7 @@ import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import { lstatSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import { isDeepStrictEqual } from "node:util"
 import { FACTORY_VERSION, SEED_FORMAT, STEP_KEY_SCHEMA } from "./cache-format.mjs"
 import * as Evidence from "@smthrs/agent/GenerationEvidence"
 
@@ -169,6 +170,18 @@ export function buildCacheMeta({
   }
 }
 
+// A valid repair chain can change the files, but reuseReceipt requires the author's original outputs.
+const verifyReusableEvidence = (evidence) =>
+  Effect.gen(function* () {
+    const verified = yield* Evidence.verifyEvidence(evidence)
+    if (!isDeepStrictEqual(verified.effectiveOutputs, verified.generation.outputs)) {
+      return yield* Effect.fail(
+        Error("Effective outputs differ from the original generation for " + verified.generation.action),
+      )
+    }
+    return verified
+  })
+
 export function verifySeedEntry(entry, seedDir) {
   assert.ok(entry && typeof entry === "object", "Seed entry must be an object")
   assert.equal(typeof entry.stepKey, "string", "Seed entry missing stepKey")
@@ -177,7 +190,7 @@ export function verifySeedEntry(entry, seedDir) {
   assert.equal(entryDigestOf(entry), entry.entryDigest, "Tampered seed entry digest for " + entry.stepKey)
 
   // Fail-closed verification of GenerationEvidence seal & receipt chain.
-  const verified = Effect.runSync(Evidence.verifyEvidence(entry.evidence))
+  const verified = Effect.runSync(verifyReusableEvidence(entry.evidence))
   assert.equal(verified.generation.action, entry.action, "Evidence action mismatch")
   assert.equal(verified.generation.model, entry.model, "Evidence model mismatch")
   assert.equal(entry.meta.stepKey, entry.stepKey, "Meta stepKey mismatch")
@@ -220,7 +233,7 @@ export function readSeedManifest(seedDir) {
   assert.ok(lstatSync(manifestPath).isFile(), "Expected a regular seed manifest")
   const raw = readFileSync(manifestPath, "utf8")
   const manifest = JSON.parse(raw)
-  assert.equal(manifest.factoryVersion, FACTORY_VERSION)
+  assert.equal(manifest.factoryVersion, FACTORY_VERSION, "Seed factory version mismatch")
   assert.equal(manifest.format, SEED_FORMAT, "Unsupported seed manifest format")
   assert.ok(
     manifest.entries && typeof manifest.entries === "object" && !Array.isArray(manifest.entries),
@@ -384,7 +397,7 @@ export const verifyCacheHit = ({
       return yield* Effect.fail(Error("Cached keyDigest mismatch for " + step.actionName))
     }
 
-    const priorEvidence = yield* Evidence.verifyEvidence(result.evidence)
+    const priorEvidence = yield* verifyReusableEvidence(result.evidence)
     const gen = priorEvidence.generation
     const expectedInputs = [...upstreamFiles]
       .sort((a, b) => (a.path < b.path ? -1 : 1))
@@ -437,6 +450,22 @@ export const verifyCacheHit = ({
 
 // Atomically export one immutable verified entry + blob(s) to the portable seed directory.
 export function exportSeedEntry(seedDir, entryWithoutDigest, fileBytesByPath) {
+  const existing = readSeedManifest(seedDir)?.manifest.entries ?? {}
+  const { stepKey, evidence } = entryWithoutDigest
+  if (Object.hasOwn(existing, stepKey)) {
+    const prior = existing[stepKey]?.evidence
+    assert.equal(
+      prior?.generation?.recipeDigest,
+      evidence.generation.recipeDigest,
+      "Conflicting seed recipe for stepKey " + stepKey,
+    )
+    assert.equal(
+      prior.effectiveOutputsDigest,
+      evidence.effectiveOutputsDigest,
+      "Conflicting seed record for stepKey " + stepKey,
+    )
+  }
+
   mkdirSync(join(seedDir, "blobs"), { recursive: true, mode: 0o700 })
   for (const { path, sha256: digest } of entryWithoutDigest.outputs) {
     const bytes = fileBytesByPath.get(path)
@@ -459,21 +488,7 @@ export function exportSeedEntry(seedDir, entryWithoutDigest, fileBytesByPath) {
   verifySeedEntry(entry, seedDir)
 
   const manifestPath = join(seedDir, "manifest.json")
-  let entries = {}
-  if (existsSync(manifestPath)) {
-    const existing = JSON.parse(readFileSync(manifestPath, "utf8"))
-    assert.equal(existing.format, SEED_FORMAT)
-    entries = { ...existing.entries }
-    if (entries[entry.stepKey] && entries[entry.stepKey].entryDigest !== entry.entryDigest) {
-      // Allow idempotent re-record only when effective outputs and recipe match; fail on conflicting mutation.
-      assert.equal(
-        entries[entry.stepKey].evidence.effectiveOutputsDigest,
-        entry.evidence.effectiveOutputsDigest,
-        "Conflicting seed record for stepKey " + entry.stepKey,
-      )
-    }
-  }
-  entries[entry.stepKey] = entry
+  const entries = { ...existing, [stepKey]: entry }
   const sortedEntries = Object.fromEntries(
     Object.keys(entries)
       .sort()
