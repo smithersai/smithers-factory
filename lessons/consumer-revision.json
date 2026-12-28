@@ -1,0 +1,13 @@
+{
+  "id": "consumer-revision/v1",
+  "source": "https://github.com/raycashxyz/deployoor/pull/47",
+  "owner": "Smithers Factory maintainers",
+  "request": "Keep an independent check while rerunning every consumer of a changed package resolution.",
+  "badResult": "The previous successful proof can survive a VM change if a runner keys only on task IDs and versions.",
+  "assumption": "The resolver declares its input version. Every dependent key must also bind predecessor output.",
+  "correction": "Run the edited graph, stop at the first rejected proof, then retry that same revision and restore the original revision.",
+  "rejected": ["Always clear the journal. That hides invalidation errors.", "Treat a completed predecessor as proof of its dependent."],
+  "independentCheck": "checks/revisions.mjs",
+  "variation": "Close the gate on an external task added to an otherwise reusable graph before any local work starts.",
+  "reviewWhen": "The key contract, failure semantics or external effect policy changes."
+}

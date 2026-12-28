@@ -114,3 +114,9 @@ If verification fails, check that the product, prompts, records and digest come 
 <!-- /smithers:examples -->
 
 [Refresh these examples](https://github.com/smithersai/action/blob/95e3ad4ecaf677af14df86ef0fbb9805ea0f3a03/docs/README.md) after changing a linked test.
+
+## What survives the next revision?
+
+Every acceptance run executes a [saved consumer lesson](lessons/consumer-revision.json). It changes the package resolution at the root of a five-step graph and injects a failure downstream. The independent check must stay cached. A retry must rerun the failed check and its dependent. Returning to the first version must restore all five results. The [oracle](checks/revisions.mjs) observes actual calls as well as hit counts. It also requires an external task to stop the graph before any local actions run.
+
+This exercises scheduling with small JSON values. [Tevm Factory](https://github.com/evmts/tevm-factory) runs the actual downstream transaction. The [negative controls](tests/revisions.test.mjs) reproduce stale results, complete cache loss, late validation and fabricated success. If the contract changes, review the lesson and its independent test together.

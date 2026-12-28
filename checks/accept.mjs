@@ -1,3 +1,4 @@
+import { verifyRevisions } from "./revisions.mjs"
 import { resolve } from "node:path"
 import assert from "node:assert/strict"
 const { execute } = await import(resolve("src/index.mjs"))
@@ -33,4 +34,5 @@ const retry = [
 await assert.rejects(execute(retry, root))
 retry[0].run = () => 42
 assert.equal((await execute(retry, root)).hits, 0)
+await verifyRevisions(execute, resolve("consumer-revisions"))
 console.log("verified")
