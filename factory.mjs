@@ -7,10 +7,10 @@ import { loadRuntime } from "./factory/bundle.mjs"
 const read = (file) => readFileSync(file, "utf8").trim()
 const save = (path, x) => writeFileSync(path, JSON.stringify(x, null, 2) + "\n", { mode: 0o600, flag: "wx" })
 async function main() {
-  const { previewSteps, runFactory, authorSettings, verifySeedDir, verify } = await loadRuntime()
   const { values: v, positionals } = parseArgs({
     allowPositionals: true,
     options: {
+      help: { type: "boolean", short: "h" },
       ...Object.fromEntries(
         "choice product packets answers agent model jobs limit records out"
           .split(" ")
@@ -23,11 +23,30 @@ async function main() {
       "tests-only": { type: "boolean" },
     },
   })
+  if (v.help) {
+    console.log(`Usage: node factory.mjs <command> [options]
+
+  plan    Preview steps and optionally write requests to --packets DIR
+  build   Generate a workspace without running the checks
+  record  Save new answers and records for later replay
+  ci      Build and verify the result
+  start   Build, verify and run the example
+
+  --product FILE     Choose a product (default: products/default.json)
+  --choice A=B,C=D   Override decisions by lane
+  --records DIR      Use a directory of recorded answers
+  --out DIR          Create a new output directory for a build or run
+  -h, --help         Show this guide
+
+Example: node factory.mjs plan --product products/default.json`)
+    return
+  }
   const [cmd] = positionals
   assert(
     positionals.length === 1 && ["plan", "build", "record", "ci", "start"].includes(cmd),
     "Usage: node factory.mjs plan|build|record|ci|start [--product products/default.json]",
   )
+  const { previewSteps, runFactory, authorSettings, verifySeedDir, verify } = await loadRuntime()
   const product = JSON.parse(read(v.product ?? "products/default.json"))
   if (v.choice) {
     product.choices = { ...product.choices }
@@ -143,5 +162,6 @@ async function main() {
 main().catch((e) => {
   const message = String(e.message || e)
   console.error(message.length > 1200 ? message.slice(0, 400) + " … " + message.slice(-797) : message)
+  if (e.code?.startsWith("ERR_PARSE_ARGS_")) console.error("Run node factory.mjs --help for usage.")
   process.exitCode = 1
 })
